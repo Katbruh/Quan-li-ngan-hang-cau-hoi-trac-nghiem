@@ -28,12 +28,16 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         for (int i = 0; i < x.soLuong; i++) this.ds[i] = x.ds[i].saoChep();
     }
 
+    // sao chep ra 1 danh sach moi
     @Override
     public IChiTietDanhSach saoChep() { return new DanhSachChiTietDeThi(this); }
 
+    // doc so luong cua danh sach
     @Override
     public int getSoLuong() { return soLuong; }
 
+    // ======================================================
+    // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
         new File("data").mkdirs();
@@ -43,6 +47,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         }
     }
 
+    // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
         File f = new File(LuuTru.FILEDSCTDT);
@@ -59,6 +64,9 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         }
     }
 
+    // ======================================================
+    // phuong thuc noi bo, dung de tao chuoi xu ly cho gon, dau vao phai duoc kiem tra truoc
+    // them, xoa 1 chi tiet de thi
     private void them(ChiTietDeThi ct) {
         if (ct == null) return;
         ds = Arrays.copyOf(ds, soLuong + 1);
@@ -72,8 +80,12 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         ds = Arrays.copyOf(ds, soLuong);
     }
 
+    // ======================================================
+    // cac phuong thuc giao tiep ra ben ngoai
+    // lay ban sao chi tiet de thi theo vi tri trong danh sach
     public ChiTietDeThi docPhanTu(int i) { return (i < 0 || i >= soLuong) ? null : ds[i].saoChep(); }
 
+    // them ban sao cua chi tiet de thi ben ngoai vao danh sach
     public void themVaoDanhSach(ChiTietDeThi ct) { them(ct); }
 
     // xoa toan bo chi tiet cua mot ma de thi
@@ -85,6 +97,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         }
     }
 
+    // dem so chi tiet thuoc mot ma de thi
     @Override
     public int demTheoMa(String maDe) {
         int dem = 0;
@@ -94,6 +107,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         return dem;
     }
 
+    // kiem tra cau hoi da co trong de thi nao hay chua
     public boolean kiemTraTonTaiCauHoi(String maCH) {
         for (int i = 0; i < soLuong; i++) {
             if (ds[i].getMaCH().equalsIgnoreCase(maCH)) return true;
@@ -101,6 +115,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         return false;
     }
 
+    // lay mang ban sao chi tiet theo ma de thi
     public ChiTietDeThi[] layTheoMaDe(String maDe) {
         int n = demTheoMa(maDe);
         ChiTietDeThi[] kq = new ChiTietDeThi[n];
@@ -111,6 +126,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         return kq;
     }
 
+    // tim ban sao chi tiet theo ma de va ma cau hoi
     public ChiTietDeThi timKiemNhieuMa(String maDe, String maCH) {
         for (int i = 0; i < soLuong; i++) {
             if (ds[i].getMaDe().equalsIgnoreCase(maDe) && ds[i].getMaCH().equalsIgnoreCase(maCH)) {
@@ -120,6 +136,8 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         return null;
     }
 
+    // ------------------------------------
+    // cac phuong thuc giao dien
     @Override
     public void nhapTimKiem() {
         String maDe = NhapChuan.docChuoiKhongRong("Nhap ma de thi");
@@ -134,11 +152,13 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         else dsTam.xuatDanhSach();
     }
 
+    // xuat danh sach voi cac dong du lieu duoc format bang
     @Override
     public void xuatDanhSach() {
         String[][] bang = new String[soLuong + 1][3];
         bang[0] = new String[]{"Ma de", "Ma cau hoi", "Diem toi da"};
         for (int i = 0; i < soLuong; i++) bang[i + 1] = ds[i].xuat();
         FormatBang.inBangDuLieu("CHI TIET DE THI", bang);
+        System.out.println("So luong: " + soLuong);
     }
 }

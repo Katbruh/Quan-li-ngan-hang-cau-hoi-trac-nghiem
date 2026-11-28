@@ -87,6 +87,8 @@ public final class NhapChuan {
         return docSoNguyenTrongKhoang(prompt, 1000, 9999);
     }
 
+    // doc va tra ve dung hoac sai, nguoi dung nhap yes/no, y/n
+    // defaultValue se quyet dinh khi nguoi dung khong lua chon thi mac dinh se chon gia tri nao
     public static boolean docYesNo(String prompt, boolean defaultValue) {
         String goiY = defaultValue ? " (Y/n)" : " (y/N)";
         while (true) {
@@ -95,16 +97,6 @@ public final class NhapChuan {
             if (s.equals("y") || s.equals("yes") || s.equals("co") || s.equals("c")) return true;
             if (s.equals("n") || s.equals("no") || s.equals("khong") || s.equals("k")) return false;
             System.out.println("Vui long nhap Y hoac N!");
-        }
-    }
-
-    // nhan D, S hoac Enter rong tra ve dau '-'
-    public static char docDungSai(String prompt) {
-        while (true) {
-            String s = docChuoi(prompt + " (D/S hoac Enter bo qua)").toUpperCase();
-            if (s.isEmpty()) return '-';
-            if (s.equals("D") || s.equals("S")) return s.charAt(0);
-            System.out.println("Chi nhap D, S hoac Enter!");
         }
     }
 

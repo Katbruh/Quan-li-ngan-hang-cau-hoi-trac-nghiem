@@ -23,13 +23,16 @@ public class DanhSachNguoiDung implements IDanhSach {
         }
     }
 
+    // sao chep ra 1 danh sach moi
     @Override
     public IDanhSach saoChep() { return new DanhSachNguoiDung(this); }
 
+    // doc so luong cua danh sach
     @Override
     public int getSoLuong() { return soLuong; }
 
     // ======================================================
+    // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
         new File("data").mkdirs();
@@ -42,6 +45,7 @@ public class DanhSachNguoiDung implements IDanhSach {
         }
     }
 
+    // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
         File f = new File(LuuTru.FILEDSND);
@@ -59,7 +63,9 @@ public class DanhSachNguoiDung implements IDanhSach {
         }
     }
 
-    // ------------------------------------
+    // ======================================================
+    // phuong thuc noi bo, dung de tao chuoi xu ly cho gon, dau vao phai duoc kiem tra truoc
+    // tim vi tri nguoi dung
     private int timViTri(String ma) {
         if (ma == null) return -1;
         String key = ma.trim();
@@ -69,6 +75,7 @@ public class DanhSachNguoiDung implements IDanhSach {
         return -1;
     }
 
+    // them, xoa 1 nguoi dung
     private void them(NguoiDung nd) {
         if (nd == null) return;
         ds = Arrays.copyOf(ds, soLuong + 1);
@@ -83,17 +90,22 @@ public class DanhSachNguoiDung implements IDanhSach {
     }
 
     // ======================================================
+    // cac phuong thuc giao tiep ra ben ngoai
+    // kiem tra ma nay da ton tai trong danh sach chua, co roi thi tra ve true, chua thi false
     public boolean kiemTraMa(String ma) { return timViTri(ma) != -1; }
 
+    // tra ra ban sao cua nguoi dung
     public NguoiDung timKiemMa(String ma) {
         int vt = timViTri(ma);
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
+    // lay ban sao nguoi dung theo vi tri trong danh sach
     public NguoiDung docPhanTu(int i) {
         return (i < 0 || i >= soLuong) ? null : ds[i].saoChep();
     }
 
+    // kiem tra ten dang nhap, mat khau va tra ra ban sao nguoi dung
     public NguoiDung dangNhap(String user, String pass) {
         for (int i = 0; i < soLuong; i++) {
             if (ds[i].getTenDangNhap().equals(user) && ds[i].getMatKhau().equals(pass)) {
@@ -103,6 +115,7 @@ public class DanhSachNguoiDung implements IDanhSach {
         return null;
     }
 
+    // tao ma nguoi dung moi tang dan theo loai
     public String taoMaMoi(int loai) {
         String prefix = loai == 1 ? "SV" : "GV";
         int max = 0;
@@ -118,9 +131,11 @@ public class DanhSachNguoiDung implements IDanhSach {
         return prefix + String.format("%03d", max + 1);
     }
 
+    // them ban sao cua nguoi dung ben ngoai vao danh sach
     public void themVaoDanhSach(NguoiDung nd) { them(nd); }
 
-    // ======================================================
+    // ------------------------------------
+    // cac phuong thuc giao dien
     @Override
     public void nhapTimKiem() {
         int vt = timViTri(NhapChuan.docChuoiKhongRong("Nhap ma nguoi dung can tim"));
@@ -130,6 +145,7 @@ public class DanhSachNguoiDung implements IDanhSach {
         dsTam.xuatDanhSach();
     }
 
+    // them, sua, xoa
     @Override
     public void nhapThem() {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai nguoi dung (1: Sinh vien, 2: Giang vien)", 1, 2);
@@ -188,11 +204,13 @@ public class DanhSachNguoiDung implements IDanhSach {
         } while (NhapChuan.docYesNo("Co tiep tuc khong", false));
     }
 
+    // xuat danh sach voi cac dong du lieu duoc format bang
     @Override
     public void xuatDanhSach() {
         String[][] bang = new String[soLuong + 1][5];
         bang[0] = new String[]{"Ma ND", "Ho ten", "Ten dang nhap", "Vai tro", "Lop / Mon"};
         for (int i = 0; i < soLuong; i++) bang[i + 1] = ds[i].xuat();
         FormatBang.inBangDuLieu("DANH SACH NGUOI DUNG", bang);
+        System.out.println("So luong: " + soLuong);
     }
 }

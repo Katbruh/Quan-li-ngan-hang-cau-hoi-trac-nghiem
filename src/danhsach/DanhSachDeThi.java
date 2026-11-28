@@ -31,12 +31,16 @@ public class DanhSachDeThi implements IDanhSach {
         for (int i = 0; i < x.soLuong; i++) this.ds[i] = x.ds[i].saoChep();
     }
 
+    // sao chep ra 1 danh sach moi
     @Override
     public IDanhSach saoChep() { return new DanhSachDeThi(this); }
 
+    // doc so luong cua danh sach
     @Override
     public int getSoLuong() { return soLuong; }
 
+    // ======================================================
+    // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
         new File("data").mkdirs();
@@ -46,6 +50,7 @@ public class DanhSachDeThi implements IDanhSach {
         }
     }
 
+    // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
         File f = new File(LuuTru.FILEDSDT);
@@ -62,6 +67,9 @@ public class DanhSachDeThi implements IDanhSach {
         }
     }
 
+    // ======================================================
+    // phuong thuc noi bo, dung de tao chuoi xu ly cho gon, dau vao phai duoc kiem tra truoc
+    // tim vi tri de thi
     private int timViTri(String maDe) {
         if (maDe == null) return -1;
         String key = maDe.trim();
@@ -71,6 +79,7 @@ public class DanhSachDeThi implements IDanhSach {
         return -1;
     }
 
+    // them, xoa 1 de thi
     private void them(DeThi dt) {
         if (dt == null) return;
         ds = Arrays.copyOf(ds, soLuong + 1);
@@ -84,15 +93,21 @@ public class DanhSachDeThi implements IDanhSach {
         ds = Arrays.copyOf(ds, soLuong);
     }
 
+    // ======================================================
+    // cac phuong thuc giao tiep ra ben ngoai
+    // kiem tra ma nay da ton tai trong danh sach chua, co roi thi tra ve true, chua thi false
     public boolean kiemTraMa(String maDe) { return timViTri(maDe) != -1; }
 
+    // tra ra ban sao cua de thi
     public DeThi timKiemMa(String maDe) {
         int vt = timViTri(maDe);
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
+    // lay ban sao de thi theo vi tri trong danh sach
     public DeThi docPhanTu(int i) { return (i < 0 || i >= soLuong) ? null : ds[i].saoChep(); }
 
+    // kiem tra giang vien nay da tao de thi nao chua
     public boolean kiemTraTonTaiGiangVien(String maGV) {
         for (int i = 0; i < soLuong; i++) {
             if (ds[i].getMaGV().equalsIgnoreCase(maGV)) return true;
@@ -100,6 +115,7 @@ public class DanhSachDeThi implements IDanhSach {
         return false;
     }
 
+    // tao ma de thi moi tang dan theo tien to DT
     public String taoMaMoi() {
         int max = 0;
         for (int i = 0; i < soLuong; i++) {
@@ -114,8 +130,11 @@ public class DanhSachDeThi implements IDanhSach {
         return "DT" + String.format("%03d", max + 1);
     }
 
+    // them ban sao cua de thi ben ngoai vao danh sach
     public void themVaoDanhSach(DeThi dt) { them(dt); }
 
+    // ------------------------------------
+    // cac phuong thuc giao dien
     @Override
     public void nhapTimKiem() {
         int vt = timViTri(NhapChuan.docChuoiKhongRong("Nhap ma de thi can tim"));
@@ -125,6 +144,7 @@ public class DanhSachDeThi implements IDanhSach {
         dsTam.xuatDanhSach();
     }
 
+    // them, sua, xoa
     @Override
     public void nhapThem() {
         XuLyThi.taoDeThi();
@@ -179,6 +199,7 @@ public class DanhSachDeThi implements IDanhSach {
         } while (NhapChuan.docYesNo("Co tiep tuc khong", false));
     }
 
+    // xuat danh sach voi cac dong du lieu duoc format bang
     @Override
     public void xuatDanhSach() {
         String maGV = QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien ? QuanLyDanhSach.nguoiDungHienTai.getMa() : null;
@@ -190,5 +211,6 @@ public class DanhSachDeThi implements IDanhSach {
             bang[bang.length - 1] = ds[i].xuat();
         }
         FormatBang.inBangDuLieu("DANH SACH DE THI", bang);
+        System.out.println("So luong: " + (bang.length - 1));
     }
 }

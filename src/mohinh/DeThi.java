@@ -68,7 +68,7 @@ public class DeThi implements ITruyXuatMoHinh {
 
     @Override
     public String[] xuat() {
-        String loai = loaiCauHoi == 1 ? "Mot dap an" : (loaiCauHoi == 2 ? "Nhieu dap an" : "Dung/Sai");
+        String loai = loaiCauHoi == 1 ? "Mot dap an" : "Nhieu dap an";
         String ngay = ngayThi == null ? "" : ngayThi.format(NhapChuan.DINH_DANG);
         return new String[]{maDe, tenDe, maMonHoc, loai, thoiGian + " phut", ngay, maKyThi, loaiDoiTuong + ": " + doiTuong, maGV};
     }
@@ -77,7 +77,7 @@ public class DeThi implements ITruyXuatMoHinh {
     public ITruyXuatMoHinh nhap() {
         setTenDe(NhapChuan.docChuoiKhongRong("Ten de thi"));
         setMaMonHoc(NhapChuan.docChuoiKhongRong("Ma mon hoc"));
-        setLoaiCauHoi(NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA, 3: Dung/Sai)", 1, 3));
+        setLoaiCauHoi(NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2));
         while (!setThoiGian(NhapChuan.docSoNguyen("Thoi gian lam bai (phut)"))) {
             System.out.println("Thoi gian phai lon hon 0!");
         }
@@ -136,7 +136,7 @@ public class DeThi implements ITruyXuatMoHinh {
     public boolean setMaDe(String maDe) { if (maDe == null || maDe.trim().isEmpty()) return false; this.maDe = maDe.trim(); return true; }
     public boolean setTenDe(String tenDe) { if (tenDe == null || tenDe.trim().isEmpty()) return false; this.tenDe = tenDe.trim(); return true; }
     public boolean setMaMonHoc(String maMonHoc) { if (maMonHoc == null || maMonHoc.trim().isEmpty()) return false; this.maMonHoc = maMonHoc.trim(); return true; }
-    public boolean setLoaiCauHoi(int loaiCauHoi) { if (loaiCauHoi < 1 || loaiCauHoi > 3) return false; this.loaiCauHoi = loaiCauHoi; return true; }
+    public boolean setLoaiCauHoi(int loaiCauHoi) { if (loaiCauHoi < 1 || loaiCauHoi > 2) return false; this.loaiCauHoi = loaiCauHoi; return true; }
     public boolean setThoiGian(int thoiGian) { if (thoiGian <= 0) return false; this.thoiGian = thoiGian; return true; }
     public boolean setNgayThi(LocalDateTime ngayThi) { if (ngayThi == null) return false; this.ngayThi = ngayThi; return true; }
     public boolean setNgayTao(LocalDateTime ngayTao) { if (ngayTao == null) return false; this.ngayTao = ngayTao; return true; }

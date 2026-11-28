@@ -6,6 +6,7 @@ public final class FormatBang {
     private FormatBang() {
     }
 
+    // ham in bang du lieu tu bang dau vao
     public static void inBangDuLieu(String tieuDe, String[][] bangDuLieu) {
         if (tieuDe != null && !tieuDe.isEmpty()) {
             System.out.println("\n=== " + tieuDe + " ===");
@@ -39,6 +40,7 @@ public final class FormatBang {
         if (bangDuLieu.length == 1) System.out.println("(Khong co du lieu)");
     }
 
+    // ham in bang thong ke tu tieu de dong, cot va mang so lieu
     public static void inBangThongKe(String[] tieuDeDong, String[] tieuDeCot, double[][] bangSoLieu) {
         if (tieuDeDong == null || tieuDeCot == null || bangSoLieu == null || tieuDeDong.length == 0) {
             System.out.println("(Khong co du lieu thong ke)");
