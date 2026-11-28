@@ -87,6 +87,8 @@ public final class NhapChuan {
         return docSoNguyenTrongKhoang(prompt, 1000, 9999);
     }
 
+    // doc va tra ve dung hoac sai, nguoi dung nhap yes/no, y/n
+    // defaultValue se quyet dinh khi nguoi dung khong lua chon thi mac dinh se chon gia tri nao
     public static boolean docYesNo(String prompt, boolean defaultValue) {
         String goiY = defaultValue ? " (Y/n)" : " (y/N)";
         while (true) {

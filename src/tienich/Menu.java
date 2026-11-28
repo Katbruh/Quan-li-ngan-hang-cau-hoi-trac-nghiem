@@ -136,7 +136,7 @@ public final class Menu {
         }
     }
 
-    // menu xem, them, sua, xoa, tim kiem dung chung
+    // hien thi menu xem, them, sua, xoa, tim kiem dung chung
     private static void menuDanhSach(IDanhSach ds) {
         while (true) {
             clearScreen();

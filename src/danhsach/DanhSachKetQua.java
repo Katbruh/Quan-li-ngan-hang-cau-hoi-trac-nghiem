@@ -29,13 +29,16 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         for (int i = 0; i < x.soLuong; i++) this.ds[i] = x.ds[i].saoChep();
     }
 
+    // sao chep ra 1 danh sach moi
     @Override
     public ITruyVanDanhSach saoChep() { return new DanhSachKetQua(this); }
 
+    // doc so luong cua danh sach
     @Override
     public int getSoLuong() { return soLuong; }
 
-    // ================= doc / ghi file =================
+    // ======================================================
+    // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
         new File("data").mkdirs();
@@ -45,6 +48,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         }
     }
 
+    // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
         File f = new File(LuuTru.FILEDSKQ);
@@ -61,7 +65,9 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         }
     }
 
-    // =============== phuong thuc noi bo ===============
+    // ======================================================
+    // phuong thuc noi bo, dung de tao chuoi xu ly cho gon, dau vao phai duoc kiem tra truoc
+    // tim vi tri ket qua
     private int timViTri(String maKQ) {
         if (maKQ == null) return -1;
         String key = maKQ.trim();
@@ -71,22 +77,28 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         return -1;
     }
 
+    // them 1 ket qua
     private void them(KetQuaThi kq) {
         if (kq == null) return;
         ds = Arrays.copyOf(ds, soLuong + 1);
         ds[soLuong++] = kq.saoChep();
     }
 
-    // ============ giao tiep ra ben ngoai ==============
+    // ======================================================
+    // cac phuong thuc giao tiep ra ben ngoai
+    // kiem tra ma nay da ton tai trong danh sach chua, co roi thi tra ve true, chua thi false
     public boolean kiemTraMa(String maKQ) { return timViTri(maKQ) != -1; }
 
+    // tra ra ban sao cua ket qua
     public KetQuaThi timKiemMa(String maKQ) {
         int vt = timViTri(maKQ);
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
+    // lay ban sao ket qua theo vi tri trong danh sach
     public KetQuaThi docPhanTu(int i) { return (i < 0 || i >= soLuong) ? null : ds[i].saoChep(); }
 
+    // tao ma ket qua moi tang dan theo tien to KQ
     public String taoMaMoi() {
         int max = 0;
         for (int i = 0; i < soLuong; i++) {
@@ -101,8 +113,10 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         return "KQ" + String.format("%03d", max + 1);
     }
 
+    // them ban sao cua ket qua ben ngoai vao danh sach
     public void themVaoDanhSach(KetQuaThi kq) { them(kq); }
 
+    // kiem tra sinh vien da thi de nay hay chua
     public boolean daThi(String maSV, String maDe) {
         for (int i = 0; i < soLuong; i++) {
             if (ds[i].getMaSV().equalsIgnoreCase(maSV) && ds[i].getMaDe().equalsIgnoreCase(maDe)) return true;
@@ -110,6 +124,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         return false;
     }
 
+    // kiem tra de thi da co ket qua nao hay chua
     public boolean kiemTraTonTaiDeThi(String maDe) {
         for (int i = 0; i < soLuong; i++) {
             if (ds[i].getMaDe().equalsIgnoreCase(maDe)) return true;
@@ -117,6 +132,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         return false;
     }
 
+    // kiem tra sinh vien da co ket qua thi nao hay chua
     public boolean kiemTraTonTaiSinhVien(String maSV) {
         for (int i = 0; i < soLuong; i++) {
             if (ds[i].getMaSV().equalsIgnoreCase(maSV)) return true;
@@ -124,7 +140,8 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         return false;
     }
 
-    // --------------- giao dien console ----------------
+    // ------------------------------------
+    // cac phuong thuc giao dien
     // ho tro tim theo ma ket qua, ma de, ma sinh vien hoac diem
     @Override
     public void nhapTimKiem() {
@@ -146,6 +163,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         else dsTam.xuatDanhSach();
     }
 
+    // xuat danh sach voi cac dong du lieu duoc format bang
     @Override
     public void xuatDanhSach() {
         String[][] bang = new String[soLuong + 1][7];
