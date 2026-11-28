@@ -35,6 +35,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
     @Override
     public int getSoLuong() { return soLuong; }
 
+    // ================= doc / ghi file =================
     @Override
     public void xuatDanhSachRaFile() throws IOException {
         new File("data").mkdirs();
@@ -60,6 +61,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         }
     }
 
+    // =============== phuong thuc noi bo ===============
     private int timViTri(String maKQ) {
         if (maKQ == null) return -1;
         String key = maKQ.trim();
@@ -75,6 +77,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         ds[soLuong++] = kq.saoChep();
     }
 
+    // ============ giao tiep ra ben ngoai ==============
     public boolean kiemTraMa(String maKQ) { return timViTri(maKQ) != -1; }
 
     public KetQuaThi timKiemMa(String maKQ) {
@@ -121,6 +124,7 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         return false;
     }
 
+    // --------------- giao dien console ----------------
     // ho tro tim theo ma ket qua, ma de, ma sinh vien hoac diem
     @Override
     public void nhapTimKiem() {

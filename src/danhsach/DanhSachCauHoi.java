@@ -27,7 +27,7 @@ public class DanhSachCauHoi implements IDanhSach {
     @Override
     public int getSoLuong() { return soLuong; }
 
-    // ======================================================
+    // ================= doc / ghi file =================
     @Override
     public void xuatDanhSachRaFile() throws IOException {
         new File("data").mkdirs();
@@ -58,7 +58,7 @@ public class DanhSachCauHoi implements IDanhSach {
         }
     }
 
-    // ------------------------------------
+    // =============== phuong thuc noi bo ===============
     private int timViTri(String maCH) {
         if (maCH == null) return -1;
         String key = maCH.trim();
@@ -79,7 +79,7 @@ public class DanhSachCauHoi implements IDanhSach {
         ds = Arrays.copyOf(ds, soLuong);
     }
 
-    // ======================================================
+    // ============ giao tiep ra ben ngoai ==============
     public boolean kiemTraMa(String maCH) { return timViTri(maCH) != -1; }
 
     public CauHoi timKiemMa(String maCH) {
@@ -110,7 +110,7 @@ public class DanhSachCauHoi implements IDanhSach {
 
     public void nhap() { nhapThem(); }
 
-    // ======================================================
+    // --------------- giao dien console ----------------
     @Override
     public void nhapTimKiem() {
         String ma = NhapChuan.docChuoiKhongRong("Nhap ma cau hoi can tim");

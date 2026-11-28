@@ -34,6 +34,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
     @Override
     public int getSoLuong() { return soLuong; }
 
+    // ================= doc / ghi file =================
     @Override
     public void xuatDanhSachRaFile() throws IOException {
         new File("data").mkdirs();
@@ -59,6 +60,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         }
     }
 
+    // =============== phuong thuc noi bo ===============
     private void them(ChiTietDeThi ct) {
         if (ct == null) return;
         ds = Arrays.copyOf(ds, soLuong + 1);
@@ -72,6 +74,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         ds = Arrays.copyOf(ds, soLuong);
     }
 
+    // ============ giao tiep ra ben ngoai ==============
     public ChiTietDeThi docPhanTu(int i) { return (i < 0 || i >= soLuong) ? null : ds[i].saoChep(); }
 
     public void themVaoDanhSach(ChiTietDeThi ct) { them(ct); }
@@ -120,6 +123,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         return null;
     }
 
+    // --------------- giao dien console ----------------
     @Override
     public void nhapTimKiem() {
         String maDe = NhapChuan.docChuoiKhongRong("Nhap ma de thi");

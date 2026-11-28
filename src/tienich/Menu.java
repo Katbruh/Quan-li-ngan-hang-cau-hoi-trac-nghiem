@@ -58,7 +58,6 @@ public final class Menu {
         return QuanLyDanhSach.DS_NGUOIDUNG.dangNhap(user, pass);
     }
 
-    // menu danh rieng cho quan tri vien
     private static void menuQuanTriVien() {
         while (true) {
             clearScreen();
@@ -137,7 +136,7 @@ public final class Menu {
         }
     }
 
-    // menu thao tac CRUD chung cho cac danh sach chinh
+    // menu xem, them, sua, xoa, tim kiem dung chung
     private static void menuDanhSach(IDanhSach ds) {
         while (true) {
             clearScreen();

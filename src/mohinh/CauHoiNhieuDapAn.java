@@ -82,6 +82,7 @@ public class CauHoiNhieuDapAn extends CauHoi {
         return true;
     }
 
+    // cham diem theo ty le so dap an chon dung
     @Override
     public double chamDiem(String traLoi, double diemToiDa) {
         if (traLoi == null || dapAnDung == null || dapAnDung.isEmpty()) return 0;
