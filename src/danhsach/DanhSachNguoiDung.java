@@ -194,5 +194,6 @@ public class DanhSachNguoiDung implements IDanhSach {
         bang[0] = new String[]{"Ma ND", "Ho ten", "Ten dang nhap", "Vai tro", "Lop / Mon"};
         for (int i = 0; i < soLuong; i++) bang[i + 1] = ds[i].xuat();
         FormatBang.inBangDuLieu("DANH SACH NGUOI DUNG", bang);
+        System.out.println("So luong: " + soLuong);
     }
 }

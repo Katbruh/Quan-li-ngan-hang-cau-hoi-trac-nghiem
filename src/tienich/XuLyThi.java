@@ -17,7 +17,7 @@ public final class XuLyThi {
             System.out.println("Khong tim thay giang vien " + maGV + "!");
             return;
         }
-        int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA, 3: Dung/Sai)", 1, 3);
+        int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);
         String tenDe = NhapChuan.docChuoiKhongRong("Ten de thi");
         String maMon = laGV ? ((GiangVien) QuanLyDanhSach.nguoiDungHienTai).getMaMonHoc() : NhapChuan.docChuoiKhongRong("Ma mon hoc");
         CauHoi[] nguon = new CauHoi[0];
@@ -103,14 +103,7 @@ public final class XuLyThi {
             if (ch == null) continue;
             System.out.println("\n--- Cau " + (i + 1) + "/" + dsCT.length + " ---");
             ch.xuatChiTiet();
-            String traLoi;
-            if (ch.getLoaiCauHoi() == 1 || ch.getLoaiCauHoi() == 2) {
-                traLoi = docDapAnChon(ch.getLoaiCauHoi());
-            } else {
-                StringBuilder sb = new StringBuilder();
-                for (int k = 0; k < 4; k++) sb.append(NhapChuan.docDungSai("Y " + (char) ('A' + k)));
-                traLoi = sb.toString();
-            }
+            String traLoi = docDapAnChon(ch.getLoaiCauHoi());
             double diemDat = ch.chamDiem(traLoi, dsCT[i].getDiemToiDa());
             tongDiem += diemDat;
             if (Math.abs(diemDat - dsCT[i].getDiemToiDa()) < 1e-6) soCauDung++;

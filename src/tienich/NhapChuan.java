@@ -98,16 +98,6 @@ public final class NhapChuan {
         }
     }
 
-    // nhan D, S hoac Enter rong tra ve dau '-'
-    public static char docDungSai(String prompt) {
-        while (true) {
-            String s = docChuoi(prompt + " (D/S hoac Enter bo qua)").toUpperCase();
-            if (s.isEmpty()) return '-';
-            if (s.equals("D") || s.equals("S")) return s.charAt(0);
-            System.out.println("Chi nhap D, S hoac Enter!");
-        }
-    }
-
     public static int nhapLuaChonMenu() {
         return docSoNguyen("Nhap lua chon");
     }

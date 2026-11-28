@@ -133,5 +133,6 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
         bang[0] = new String[]{"Ma KQ", "Ma cau hoi", "Tra loi", "Dap an dung", "Diem dat"};
         for (int i = 0; i < soLuong; i++) bang[i + 1] = ds[i].xuat();
         FormatBang.inBangDuLieu("CHI TIET KET QUA", bang);
+        System.out.println("So luong: " + soLuong);
     }
 }

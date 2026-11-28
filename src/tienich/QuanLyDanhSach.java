@@ -71,17 +71,18 @@ public final class QuanLyDanhSach {
             }
         }
         if (dsMon.length == 0) { System.out.println("(Khong co du lieu thong ke)"); return; }
-        double[][] bang = new double[dsMon.length][3];
+        double[][] bang = new double[dsMon.length][2];
         for (int i = 0; i < DS_CAUHOI.getSoLuong(); i++) {
             CauHoi ch = DS_CAUHOI.docPhanTu(i);
             for (int j = 0; j < dsMon.length; j++) {
                 if (dsMon[j].equalsIgnoreCase(ch.getMaMonHoc())) {
-                    bang[j][ch.getLoaiCauHoi() - 1] += 1;
+                    int loai = ch.getLoaiCauHoi();
+                    if (loai >= 1 && loai <= 2) bang[j][loai - 1] += 1;
                     break;
                 }
             }
         }
-        String[] cot = {"Mot dap an", "Nhieu dap an", "Dung/Sai", "Tong cong"};
+        String[] cot = {"Mot dap an", "Nhieu dap an", "Tong cong"};
         FormatBang.inBangThongKe(dsMon, cot, bang);
     }
 

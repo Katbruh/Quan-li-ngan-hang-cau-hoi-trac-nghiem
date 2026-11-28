@@ -190,5 +190,6 @@ public class DanhSachDeThi implements IDanhSach {
             bang[bang.length - 1] = ds[i].xuat();
         }
         FormatBang.inBangDuLieu("DANH SACH DE THI", bang);
+        System.out.println("So luong: " + (bang.length - 1));
     }
 }

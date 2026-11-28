@@ -140,5 +140,6 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         bang[0] = new String[]{"Ma de", "Ma cau hoi", "Diem toi da"};
         for (int i = 0; i < soLuong; i++) bang[i + 1] = ds[i].xuat();
         FormatBang.inBangDuLieu("CHI TIET DE THI", bang);
+        System.out.println("So luong: " + soLuong);
     }
 }

@@ -50,7 +50,8 @@ public class DanhSachCauHoi implements IDanhSach {
             soLuong = 0;
             for (int i = 0; i < n; i++) {
                 int loai = dis.readInt();
-                CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : (loai == 2 ? new CauHoiNhieuDapAn() : new CauHoiDungSai());
+                if (loai != 1 && loai != 2) throw new IOException("Loai cau hoi khong hop le: " + loai);
+                CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
                 ch.docFile(dis);
                 ds[soLuong++] = ch;
             }
@@ -94,7 +95,7 @@ public class DanhSachCauHoi implements IDanhSach {
     }
 
     public String taoMaMoi(int loai) {
-        String prefix = loai == 1 ? "M" : (loai == 2 ? "N" : "DS");
+        String prefix = loai == 1 ? "M" : "N";
         int max = 0;
         for (int i = 0; i < soLuong; i++) {
             String ma = ds[i].getMaCH();
@@ -123,8 +124,8 @@ public class DanhSachCauHoi implements IDanhSach {
 
     @Override
     public void nhapThem() {
-        int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA, 3: Dung/Sai)", 1, 3);
-        CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : (loai == 2 ? new CauHoiNhieuDapAn() : new CauHoiDungSai());
+        int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);
+        CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
         ch.nhap();
         ch.setMaCH(taoMaMoi(loai));
         if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien) {
@@ -192,5 +193,6 @@ public class DanhSachCauHoi implements IDanhSach {
             bang[bang.length - 1] = ds[i].xuat();
         }
         FormatBang.inBangDuLieu("DANH SACH CAU HOI", bang);
+        System.out.println("So luong: " + (bang.length - 1));
     }
 }

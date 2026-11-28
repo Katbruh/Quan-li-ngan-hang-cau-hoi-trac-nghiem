@@ -148,5 +148,6 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         bang[0] = new String[]{"Ma KQ", "Ma SV", "Ma de", "Ngay thi", "Dung/Tong", "Diem", "Thoi gian"};
         for (int i = 0; i < soLuong; i++) bang[i + 1] = ds[i].xuat();
         FormatBang.inBangDuLieu("DANH SACH KET QUA THI", bang);
+        System.out.println("So luong: " + soLuong);
     }
 }
