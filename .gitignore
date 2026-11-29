@@ -7,4 +7,5 @@ out/
 .DS_Store
 *.md
 !README.md
+build_spec_oop_questionbank.md
 .agents
