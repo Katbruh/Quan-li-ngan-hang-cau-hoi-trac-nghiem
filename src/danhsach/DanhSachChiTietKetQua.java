@@ -53,13 +53,11 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
         File f = new File(LuuTru.FILEDSCTKQ);
         if (!f.exists()) { ds = new ChiTietKetQua[0]; soLuong = 0; return; }
         try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new ChiTietKetQua[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
-                ChiTietKetQua ct = new ChiTietKetQua();
-                ct.docFile(dis);
-                ds[soLuong++] = ct;
+            soLuong = dis.readInt();
+            ds = new ChiTietKetQua[soLuong];
+            for (int i = 0; i < soLuong; i++) {
+                ds[i] = new ChiTietKetQua();
+                ds[i].docFile(dis);
             }
         }
     }

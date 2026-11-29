@@ -51,14 +51,13 @@ public class DanhSachNguoiDung implements IDanhSach {
         File f = new File(LuuTru.FILEDSND);
         if (!f.exists()) { ds = new NguoiDung[0]; soLuong = 0; return; }
         try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new NguoiDung[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
+            soLuong = dis.readInt();
+            ds = new NguoiDung[soLuong];
+            for (int i = 0; i < soLuong; i++) {
                 int loai = dis.readInt();
-                NguoiDung nd = loai == 1 ? new SinhVien() : new GiangVien();
-                nd.docFile(dis);
-                ds[soLuong++] = nd;
+                if (loai != 1 && loai != 2) throw new IOException("Loai nguoi dung khong hop le: " + loai);
+                ds[i] = (loai == 1) ? new SinhVien() : new GiangVien();
+                ds[i].docFile(dis);
             }
         }
     }

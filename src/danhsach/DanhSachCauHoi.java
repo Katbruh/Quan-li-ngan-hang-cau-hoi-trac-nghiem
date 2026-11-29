@@ -49,15 +49,13 @@ public class DanhSachCauHoi implements IDanhSach {
         File f = new File(LuuTru.FILEDSCH);
         if (!f.exists()) { ds = new CauHoi[0]; soLuong = 0; return; }
         try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new CauHoi[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
+            soLuong = dis.readInt();
+            ds = new CauHoi[soLuong];
+            for (int i = 0; i < soLuong; i++) {
                 int loai = dis.readInt();
                 if (loai != 1 && loai != 2) throw new IOException("Loai cau hoi khong hop le: " + loai);
-                CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
-                ch.docFile(dis);
-                ds[soLuong++] = ch;
+                ds[i] = (loai == 1) ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
+                ds[i].docFile(dis);
             }
         }
     }
@@ -203,8 +201,8 @@ public class DanhSachCauHoi implements IDanhSach {
         bang[0] = new String[]{"Ma CH", "Ma mon", "Noi dung", "Ma GV", "Loai", "Dap an"};
         for (int i = 0; i < soLuong; i++) {
             if (!QuanLyDanhSach.coQuyen(ds[i].getMaGV())) continue;
-            bang = Arrays.copyOf(bang, bang.length + 1); // nới thêm 1 dòng
-            bang[bang.length - 1] = ds[i].xuat(); //đa hình: tùy theo câu hỏi loại j xuất loại và đáp án tương ứng
+            bang = Arrays.copyOf(bang, bang.length + 1);
+            bang[bang.length - 1] = ds[i].xuat();
         }
         FormatBang.inBangDuLieu("DANH SACH CAU HOI", bang);
         System.out.println("So luong: " + (bang.length - 1));

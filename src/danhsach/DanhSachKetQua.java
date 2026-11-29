@@ -53,13 +53,11 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         File f = new File(LuuTru.FILEDSKQ);
         if (!f.exists()) { ds = new KetQuaThi[0]; soLuong = 0; return; }
         try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new KetQuaThi[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
-                KetQuaThi kq = new KetQuaThi();
-                kq.docFile(dis);
-                ds[soLuong++] = kq;
+            soLuong = dis.readInt();
+            ds = new KetQuaThi[soLuong];
+            for (int i = 0; i < soLuong; i++) {
+                ds[i] = new KetQuaThi();
+                ds[i].docFile(dis);
             }
         }
     }
