@@ -35,31 +35,28 @@ public class DanhSachNguoiDung implements IDanhSach {
     // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
-        new File("data").mkdirs();
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSND))) {
-            dos.writeInt(soLuong);
-            for (int i = 0; i < soLuong; i++) {
-                dos.writeInt(ds[i] instanceof SinhVien ? 1 : 2);
-                ds[i].ghiFile(dos);
-            }
+        DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSND));
+        dos.writeInt(soLuong);
+        for (int i = 0; i < soLuong; i++) {
+            dos.writeInt(ds[i] instanceof SinhVien ? 1 : 2);
+            ds[i].ghiFile(dos);
         }
+        dos.close();
     }
 
     // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
-        File f = new File(LuuTru.FILEDSND);
-        if (!f.exists()) { ds = new NguoiDung[0]; soLuong = 0; return; }
-        try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            soLuong = dis.readInt();
-            ds = new NguoiDung[soLuong];
-            for (int i = 0; i < soLuong; i++) {
-                int loai = dis.readInt();
-                if (loai != 1 && loai != 2) throw new IOException("Loai nguoi dung khong hop le: " + loai);
-                ds[i] = (loai == 1) ? new SinhVien() : new GiangVien();
-                ds[i].docFile(dis);
-            }
+        DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSND));
+        soLuong = dis.readInt();
+        ds = new NguoiDung[soLuong];
+        for (int i = 0; i < soLuong; i++) {
+            int loai = dis.readInt();
+            if (loai != 1 && loai != 2) throw new IOException("Loai nguoi dung khong hop le: " + loai);
+            ds[i] = (loai == 1) ? new SinhVien() : new GiangVien();
+            ds[i].docFile(dis);
         }
+        dis.close();
     }
 
     // ======================================================

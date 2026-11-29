@@ -2,7 +2,6 @@ package danhsach;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -40,26 +39,23 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
     // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
-        new File("data").mkdirs();
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCTKQ))) {
-            dos.writeInt(soLuong);
-            for (int i = 0; i < soLuong; i++) ds[i].ghiFile(dos);
-        }
+        DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCTKQ));
+        dos.writeInt(soLuong);
+        for (int i = 0; i < soLuong; i++) ds[i].ghiFile(dos);
+        dos.close();
     }
 
     // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
-        File f = new File(LuuTru.FILEDSCTKQ);
-        if (!f.exists()) { ds = new ChiTietKetQua[0]; soLuong = 0; return; }
-        try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            soLuong = dis.readInt();
-            ds = new ChiTietKetQua[soLuong];
-            for (int i = 0; i < soLuong; i++) {
-                ds[i] = new ChiTietKetQua();
-                ds[i].docFile(dis);
-            }
+        DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSCTKQ));
+        soLuong = dis.readInt();
+        ds = new ChiTietKetQua[soLuong];
+        for (int i = 0; i < soLuong; i++) {
+            ds[i] = new ChiTietKetQua();
+            ds[i].docFile(dis);
         }
+        dis.close();
     }
 
     // ======================================================

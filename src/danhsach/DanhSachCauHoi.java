@@ -33,31 +33,33 @@ public class DanhSachCauHoi implements IDanhSach {
     // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
-        new File("data").mkdirs();
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCH))) {
-            dos.writeInt(soLuong);
-            for (int i = 0; i < soLuong; i++) {
-                dos.writeInt(ds[i].getLoaiCauHoi());
-                ds[i].ghiFile(dos);
-            }
+        DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCH));
+        dos.writeInt(soLuong);
+        for (int i = 0; i < soLuong; i++) {
+            dos.writeInt(ds[i].getLoaiCauHoi());
+            ds[i].ghiFile(dos);
         }
+        dos.close();
     }
+
+
+    //[ 250 ] [ 1 ] [ "M001" ] [ "OOP" ] ... [ 2 ] [ "N001" ] ...
+    //   ^
+    //đầu đọc lúc mới mở file, khi gọi dis.readInt() nó sẽ gán 4 byte tại vị trí hiện tại, sau đó di chuyển về sau 4 byte
 
     // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
-        File f = new File(LuuTru.FILEDSCH);
-        if (!f.exists()) { ds = new CauHoi[0]; soLuong = 0; return; }
-        try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            soLuong = dis.readInt();
-            ds = new CauHoi[soLuong];
-            for (int i = 0; i < soLuong; i++) {
-                int loai = dis.readInt();
-                if (loai != 1 && loai != 2) throw new IOException("Loai cau hoi khong hop le: " + loai);
-                ds[i] = (loai == 1) ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
-                ds[i].docFile(dis);
-            }
+        DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSCH));
+        soLuong = dis.readInt();
+        ds = new CauHoi[soLuong];
+        for (int i = 0; i < soLuong; i++) {
+            int loai = dis.readInt();
+            if (loai != 1 && loai != 2) throw new IOException("Loai cau hoi khong hop le: " + loai);
+            ds[i] = (loai == 1) ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
+            ds[i].docFile(dis);
         }
+        dis.close();
     }
 
     // ======================================================
