@@ -113,7 +113,7 @@ public class DanhSachCauHoi implements IDanhSach {
         for (int i = 0; i < soLuong; i++) {
             String ma = ds[i].getMaCH();
             if (ma.startsWith(prefix)) {
-                try { int so = Integer.parseInt(ma.substring(prefix.length())); if (so > max) max = so; } catch (NumberFormatException e) {}
+                try { int so = Integer.parseInt(ma.substring(1)); if (so > max) max = so; } catch (NumberFormatException e) {}
             }
         }
         return prefix + String.format("%03d", max + 1);
@@ -142,8 +142,8 @@ public class DanhSachCauHoi implements IDanhSach {
     public void nhapThem() {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);
         CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
-        ch.nhap();
-        ch.setMaCH(taoMaMoi(loai));
+        ch.nhap(); //nhap maMH, nd cauhoi, lua chon 1, 2 ,3 ,4, dap an dung (1) hoac cac dap an dung (2)
+        ch.setMaCH(taoMaMoi(loai)); //tu tao ma moi theo loai cauhoi, vd: M001 (mot dap an) hoac N001 (nhieu dapan)
         if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien) {
             GiangVien gv = (GiangVien) QuanLyDanhSach.nguoiDungHienTai;
             ch.setMaGV(gv.getMa());
