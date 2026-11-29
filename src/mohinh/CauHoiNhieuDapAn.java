@@ -15,8 +15,8 @@ public class CauHoiNhieuDapAn extends CauHoi {
         this.dapAnDung = "";
     }
 
-    public CauHoiNhieuDapAn(String maCH, String maMonHoc, String noiDung, String ndA, String ndB, String ndC, String ndD, String maGV, String dapAnDung) {
-        super(maCH, maMonHoc, noiDung, ndA, ndB, ndC, ndD, maGV);
+    public CauHoiNhieuDapAn(String maCauHoi, String maMonHoc, String noiDung, String ndA, String ndB, String ndC, String ndD, String maGV, String dapAnDung) {
+        super(maCauHoi, maMonHoc, noiDung, ndA, ndB, ndC, ndD, maGV);
         if (!setDapAnDung(dapAnDung)) this.dapAnDung = "";
     }
 
@@ -64,16 +64,19 @@ public class CauHoiNhieuDapAn extends CauHoi {
     @Override public int getLoaiCauHoi() { return 2; }
     @Override public String getDapAnChuan() { return dapAnDung; }
 
-    public boolean setDapAnDung(String dapAnDung) {
+    public boolean setDapAnDung(String dapAnDung) { //Hàm này nhận chuỗi đáp án Giảng viên nhập, kiểm tra hợp lệ rồi chuẩn hóa
+        // Chặn dữ liệu rỗng và viết hoa
         if (dapAnDung == null) return false;
         String s = dapAnDung.trim().toUpperCase();
         if (s.isEmpty()) return false;
-        boolean[] co = new boolean[4];
+        // lọc trùng
+        boolean[] co = new boolean[4]; //[0], [1], [2], [3] tương ứng với A B C D
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             if (c < 'A' || c > 'D') return false;
             co[c - 'A'] = true;
         }
+        //Ghép chuỗi theo thứ tự A toiws D
         String kq = "";
         for (int i = 0; i < 4; i++) {
             if (co[i]) kq += (char) ('A' + i);
@@ -85,16 +88,11 @@ public class CauHoiNhieuDapAn extends CauHoi {
     // cham diem theo ty le so dap an chon dung
     @Override
     public double chamDiem(String traLoi, double diemToiDa) {
-        if (traLoi == null || dapAnDung == null || dapAnDung.isEmpty()) return 0;
+        if (traLoi == null || dapAnDung.isEmpty()) return 0;
         String s = traLoi.trim().toUpperCase();
-        boolean[] daDem = new boolean[4];
         int soDung = 0;
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (c >= 'A' && c <= 'D' && !daDem[c - 'A']) {
-                daDem[c - 'A'] = true;
-                if (dapAnDung.indexOf(c) >= 0) soDung++;
-            }
+        for (int i = 0; i < dapAnDung.length(); i++) {
+            if (s.indexOf(dapAnDung.charAt(i)) != -1) soDung++;
         }
         return ((double) soDung / dapAnDung.length()) * diemToiDa;
     }

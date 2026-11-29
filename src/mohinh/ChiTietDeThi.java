@@ -8,24 +8,24 @@ import tienich.NhapChuan;
 
 public class ChiTietDeThi implements ITruyXuatMoHinh {
     private String maDe;
-    private String maCH;
+    private String maCauHoi;
     private double diemToiDa;
 
     public ChiTietDeThi() {
         this.maDe = "";
-        this.maCH = "";
+        this.maCauHoi = "";
         this.diemToiDa = 0;
     }
 
-    public ChiTietDeThi(String maDe, String maCH, double diemToiDa) {
+    public ChiTietDeThi(String maDe, String maCauHoi, double diemToiDa) {
         if (!setMaDe(maDe)) this.maDe = "";
-        if (!setMaCH(maCH)) this.maCH = "";
+        if (!setMaCauHoi(maCauHoi)) this.maCauHoi = "";
         if (!setDiemToiDa(diemToiDa)) this.diemToiDa = 0;
     }
 
     public ChiTietDeThi(ChiTietDeThi x) {
         this.maDe = x.maDe;
-        this.maCH = x.maCH;
+        this.maCauHoi = x.maCauHoi;
         this.diemToiDa = x.diemToiDa;
     }
 
@@ -35,13 +35,13 @@ public class ChiTietDeThi implements ITruyXuatMoHinh {
 
     @Override
     public String[] xuat() {
-        return new String[]{maDe, maCH, String.format("%.2f", diemToiDa)};
+        return new String[]{maDe, maCauHoi, String.format("%.2f", diemToiDa)};
     }
 
     @Override
     public ITruyXuatMoHinh nhap() {
         setMaDe(NhapChuan.docChuoiKhongRong("Ma de thi"));
-        setMaCH(NhapChuan.docChuoiKhongRong("Ma cau hoi"));
+        setMaCauHoi(NhapChuan.docChuoiKhongRong("Ma cau hoi"));
         while (!setDiemToiDa(NhapChuan.docSoThuc("Diem toi da"))) {
             System.out.println("Diem toi da phai lon hon 0!");
         }
@@ -51,19 +51,19 @@ public class ChiTietDeThi implements ITruyXuatMoHinh {
     @Override
     public void ghiFile(DataOutputStream dos) throws IOException {
         dos.writeUTF(maDe == null ? "" : maDe);
-        dos.writeUTF(maCH == null ? "" : maCH);
+        dos.writeUTF(maCauHoi == null ? "" : maCauHoi);
         dos.writeDouble(diemToiDa);
     }
 
     @Override
     public void docFile(DataInputStream dis) throws IOException {
         this.maDe = dis.readUTF();
-        this.maCH = dis.readUTF();
+        this.maCauHoi = dis.readUTF();
         this.diemToiDa = dis.readDouble();
     }
 
     public String getMaDe() { return maDe; }
-    public String getMaCH() { return maCH; }
+    public String getMaCauHoi() { return maCauHoi; }
     public double getDiemToiDa() { return diemToiDa; }
 
     public boolean setMaDe(String maDe) {
@@ -72,9 +72,9 @@ public class ChiTietDeThi implements ITruyXuatMoHinh {
         return true;
     }
 
-    public boolean setMaCH(String maCH) {
-        if (maCH == null || maCH.trim().isEmpty()) return false;
-        this.maCH = maCH.trim();
+    public boolean setMaCauHoi(String maCauHoi) {
+        if (maCauHoi == null || maCauHoi.trim().isEmpty()) return false;
+        this.maCauHoi = maCauHoi.trim();
         return true;
     }
 

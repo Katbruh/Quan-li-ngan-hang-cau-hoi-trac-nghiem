@@ -102,9 +102,9 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
     }
 
     // kiem tra cau hoi da co trong de thi nao hay chua
-    public boolean kiemTraTonTaiCauHoi(String maCH) {
+    public boolean kiemTraTonTaiCauHoi(String maCauHoi) {
         for (int i = 0; i < soLuong; i++) {
-            if (ds[i].getMaCH().equalsIgnoreCase(maCH)) return true;
+            if (ds[i].getMaCauHoi().equalsIgnoreCase(maCauHoi)) return true;
         }
         return false;
     }
@@ -121,9 +121,9 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
     }
 
     // tim ban sao chi tiet theo ma de va ma cau hoi
-    public ChiTietDeThi timKiemNhieuMa(String maDe, String maCH) {
+    public ChiTietDeThi timKiemNhieuMa(String maDe, String maCauHoi) {
         for (int i = 0; i < soLuong; i++) {
-            if (ds[i].getMaDe().equalsIgnoreCase(maDe) && ds[i].getMaCH().equalsIgnoreCase(maCH)) {
+            if (ds[i].getMaDe().equalsIgnoreCase(maDe) && ds[i].getMaCauHoi().equalsIgnoreCase(maCauHoi)) {
                 return ds[i].saoChep();
             }
         }
@@ -135,10 +135,10 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
     @Override
     public void nhapTimKiem() {
         String maDe = NhapChuan.docChuoiKhongRong("Nhap ma de thi");
-        String maCH = NhapChuan.docChuoi("Nhap ma cau hoi (Enter de xem tat ca)");
+        String maCauHoi = NhapChuan.docChuoi("Nhap ma cau hoi (Enter de xem tat ca)");
         DanhSachChiTietDeThi dsTam = new DanhSachChiTietDeThi();
         for (int i = 0; i < soLuong; i++) {
-            if (ds[i].getMaDe().equalsIgnoreCase(maDe) && (maCH.isEmpty() || ds[i].getMaCH().equalsIgnoreCase(maCH))) {
+            if (ds[i].getMaDe().equalsIgnoreCase(maDe) && (maCauHoi.isEmpty() || ds[i].getMaCauHoi().equalsIgnoreCase(maCauHoi))) {
                 dsTam.them(ds[i]);
             }
         }

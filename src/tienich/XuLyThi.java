@@ -60,7 +60,7 @@ public final class XuLyThi {
             int idx = rand.nextInt(nguon.length);
             if (!daChon[idx]) {
                 daChon[idx] = true;
-                QuanLyDanhSach.DS_CHITIETDETHI.themVaoDanhSach(new ChiTietDeThi(maDe, nguon[idx].getMaCH(), diemToiDa));
+                QuanLyDanhSach.DS_CHITIETDETHI.themVaoDanhSach(new ChiTietDeThi(maDe, nguon[idx].getMaCauHoi(), diemToiDa));
                 daLay++;
             }
         }
@@ -110,7 +110,7 @@ public final class XuLyThi {
         int soCauDung = 0;
         double tongDiem = 0;
         for (int i = 0; i < dsCT.length; i++) {
-            CauHoi ch = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[i].getMaCH());
+            CauHoi ch = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[i].getMaCauHoi());
             if (ch == null) continue;
             System.out.println("\n--- Cau " + (i + 1) + "/" + dsCT.length + " ---");
             ch.xuatChiTiet();
@@ -118,12 +118,12 @@ public final class XuLyThi {
             double diemDat = ch.chamDiem(traLoi, dsCT[i].getDiemToiDa());
             tongDiem += diemDat;
             if (Math.abs(diemDat - dsCT[i].getDiemToiDa()) < 1e-6) soCauDung++;
-            QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, ch.getMaCH(), traLoi, ch.getDapAnChuan(), diemDat));
+            QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, ch.getMaCauHoi(), traLoi, ch.getDapAnChuan(), diemDat));
             if ((System.currentTimeMillis() - batDau) >= gioiHanMs) {
                 System.out.println("Da het thoi gian lam bai! He thong tu dong nop bai.");
                 for (int j = i + 1; j < dsCT.length; j++) {
-                    CauHoi con = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[j].getMaCH());
-                    QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, dsCT[j].getMaCH(), "", con == null ? "" : con.getDapAnChuan(), 0));
+                    CauHoi con = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[j].getMaCauHoi());
+                    QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, dsCT[j].getMaCauHoi(), "", con == null ? "" : con.getDapAnChuan(), 0));
                 }
                 break;
             }

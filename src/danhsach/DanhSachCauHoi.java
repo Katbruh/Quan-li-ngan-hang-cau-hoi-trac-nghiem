@@ -64,10 +64,10 @@ public class DanhSachCauHoi implements IDanhSach {
     // ======================================================
     // phuong thuc noi bo, dung de tao chuoi xu ly cho gon, dau vao phai duoc kiem tra truoc
     // tim vi tri cau hoi
-    private int timViTri(String maCH) {
-        if (maCH == null) return -1;
-        String key = maCH.trim();
-        for (int i = 0; i < soLuong; i++) { if (ds[i].getMaCH().equalsIgnoreCase(key)) return i; }
+    private int timViTri(String maCauHoi) {
+        if (maCauHoi == null) return -1;
+        String key = maCauHoi.trim();
+        for (int i = 0; i < soLuong; i++) { if (ds[i].getMaCauHoi().equalsIgnoreCase(key)) return i; }
         return -1;
     }
 
@@ -88,11 +88,11 @@ public class DanhSachCauHoi implements IDanhSach {
     // ======================================================
     // cac phuong thuc giao tiep ra ben ngoai
     // kiem tra ma nay da ton tai trong danh sach chua, co roi thi tra ve true, chua thi false
-    public boolean kiemTraMa(String maCH) { return timViTri(maCH) != -1; }
+    public boolean kiemTraMa(String maCauHoi) { return timViTri(maCauHoi) != -1; }
 
     // tra ra ban sao cua cau hoi
-    public CauHoi timKiemMa(String maCH) {
-        int vt = timViTri(maCH);
+    public CauHoi timKiemMa(String maCauHoi) {
+        int vt = timViTri(maCauHoi);
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
@@ -110,7 +110,7 @@ public class DanhSachCauHoi implements IDanhSach {
         String prefix = loai == 1 ? "M" : "N";
         int max = 0;
         for (int i = 0; i < soLuong; i++) {
-            String ma = ds[i].getMaCH();
+            String ma = ds[i].getMaCauHoi();
             if (ma.startsWith(prefix)) {
                 try { int so = Integer.parseInt(ma.substring(1)); if (so > max) max = so; } catch (NumberFormatException e) {}
             }
@@ -141,8 +141,8 @@ public class DanhSachCauHoi implements IDanhSach {
     public void nhapThem() {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);
         CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
-        ch.nhap(); //nhap maMH, nd cauhoi, lua chon 1, 2 ,3 ,4, dap an dung (1) hoac cac dap an dung (2)
-        ch.setMaCH(taoMaMoi(loai)); //tu tao ma moi theo loai cauhoi, vd: M001 (mot dap an) hoac N001 (nhieu dapan)
+        ch.nhap(); //nhap nd cauhoi, lua chon 1, 2 ,3 ,4, dap an dung (1) hoac cac dap an dung (2)
+        ch.setMaCauHoi(taoMaMoi(loai)); //tu tao ma moi theo loai cauhoi, vd: M001 (mot dap an) hoac N001 (nhieu dapan)
         // gan maGV va maMonHoc theo quyen dang nhap
         if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien) {
             GiangVien gv = (GiangVien) QuanLyDanhSach.nguoiDungHienTai;
@@ -157,7 +157,7 @@ public class DanhSachCauHoi implements IDanhSach {
             ch.setMaGV(maGV);
         }
         them(ch);
-        System.out.println("Da them cau hoi: " + ch.getMaCH());
+        System.out.println("Da them cau hoi: " + ch.getMaCauHoi());
     }
 
     @Override
@@ -169,7 +169,7 @@ public class DanhSachCauHoi implements IDanhSach {
             if (vt == -1) { System.out.println("Khong tim thay cau hoi!"); }
             else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc sua cau hoi cua minh!");
-            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCH())) {
+            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCauHoi())) {
                 System.out.println("Khong the sua! Cau hoi dang co trong de thi.");
             } else {
                 ds[vt].nhap();
@@ -187,7 +187,7 @@ public class DanhSachCauHoi implements IDanhSach {
             if (vt == -1) { System.out.println("Khong tim thay cau hoi!"); }
             else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc xoa cau hoi cua minh!");
-            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCH())) {
+            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCauHoi())) {
                 System.out.println("Khong the xoa! Cau hoi dang co trong de thi.");
             } else {
                 xoa(vt);

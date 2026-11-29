@@ -113,9 +113,9 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
     }
 
     // tim ban sao chi tiet theo ma ket qua va ma cau hoi
-    public ChiTietKetQua timKiemNhieuMa(String maKQ, String maCH) {
+    public ChiTietKetQua timKiemNhieuMa(String maKQ, String maCauHoi) {
         for (int i = 0; i < soLuong; i++) {
-            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && ds[i].getMaCH().equalsIgnoreCase(maCH)) {
+            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && ds[i].getMaCauHoi().equalsIgnoreCase(maCauHoi)) {
                 return ds[i].saoChep();
             }
         }
@@ -127,10 +127,10 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
     @Override
     public void nhapTimKiem() {
         String maKQ = NhapChuan.docChuoiKhongRong("Nhap ma ket qua");
-        String maCH = NhapChuan.docChuoi("Nhap ma cau hoi (Enter de xem tat ca)");
+        String maCauHoi = NhapChuan.docChuoi("Nhap ma cau hoi (Enter de xem tat ca)");
         DanhSachChiTietKetQua dsTam = new DanhSachChiTietKetQua();
         for (int i = 0; i < soLuong; i++) {
-            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && (maCH.isEmpty() || ds[i].getMaCH().equalsIgnoreCase(maCH))) {
+            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && (maCauHoi.isEmpty() || ds[i].getMaCauHoi().equalsIgnoreCase(maCauHoi))) {
                 dsTam.them(ds[i]);
             }
         }
