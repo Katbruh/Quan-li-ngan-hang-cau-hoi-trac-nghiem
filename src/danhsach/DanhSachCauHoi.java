@@ -96,6 +96,18 @@ public class DanhSachCauHoi implements IDanhSach {
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
+    // tim danh sach cau hoi chua tu khoa trong noi dung
+    public DanhSachCauHoi timKiemNoiDung(String tuKhoa) {
+        DanhSachCauHoi dsTam = new DanhSachCauHoi();
+        if (tuKhoa == null) return dsTam;
+        String key = tuKhoa.trim().toLowerCase();
+        for (int i = 0; i < soLuong; i++) {
+            if (!QuanLyDanhSach.coQuyen(ds[i].getMaGV())) continue;
+            if (ds[i].getNoiDung().toLowerCase().contains(key)) dsTam.them(ds[i]);
+        }
+        return dsTam;
+    }
+
     // lay ban sao cau hoi theo vi tri trong danh sach
     public CauHoi docPhanTu(int i) { return (i < 0 || i >= soLuong) ? null : ds[i].saoChep(); }
 
@@ -127,16 +139,23 @@ public class DanhSachCauHoi implements IDanhSach {
     // cac phuong thuc giao dien
     @Override
     public void nhapTimKiem() {
-        String ma = NhapChuan.docChuoiKhongRong("Nhap ma cau hoi can tim");
-        int vt = timViTri(ma);
-        if (vt == -1 || !QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) { System.out.println("Khong tim thay cau hoi!"); return; }
-        DanhSachCauHoi dsTam = new DanhSachCauHoi();
-        dsTam.them(ds[vt]);
+        System.out.println("1. Tim theo ma cau hoi\n2. Tim theo noi dung");
+        int chon = NhapChuan.docSoNguyenTrongKhoang("Chon", 1, 2);
+        DanhSachCauHoi dsTam;
+        if (chon == 1) {
+            CauHoi ch = timKiemMa(NhapChuan.docChuoiKhongRong("Nhap ma cau hoi"));
+            if (ch == null || !QuanLyDanhSach.coQuyen(ch.getMaGV())) { System.out.println("Khong tim thay cau hoi!"); return; }
+            dsTam = new DanhSachCauHoi();
+            dsTam.them(ch);
+        } else {
+            dsTam = timKiemNoiDung(NhapChuan.docChuoiKhongRong("Nhap noi dung can tim"));
+            if (dsTam.getSoLuong() == 0) { System.out.println("Khong tim thay cau hoi!"); return; }
+        }
         dsTam.xuatDanhSach();
-        ds[vt].xuatChiTiet();
+        if (dsTam.getSoLuong() == 1) dsTam.docPhanTu(0).xuatChiTiet();
     }
 
-    // them, sua, xoa
+    // them, sua, xoa tu ban phim
     @Override
     public void nhapThem() {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);

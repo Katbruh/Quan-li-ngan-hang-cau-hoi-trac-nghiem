@@ -98,6 +98,18 @@ public class DanhSachDeThi implements IDanhSach {
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
+    // tim danh sach de thi chua tu khoa trong ten de
+    public DanhSachDeThi timKiemTen(String tuKhoa) {
+        DanhSachDeThi dsTam = new DanhSachDeThi();
+        if (tuKhoa == null) return dsTam;
+        String key = tuKhoa.trim().toLowerCase();
+        for (int i = 0; i < soLuong; i++) {
+            if (!QuanLyDanhSach.coQuyen(ds[i].getMaGV())) continue;
+            if (ds[i].getTenDe().toLowerCase().contains(key)) dsTam.them(ds[i]);
+        }
+        return dsTam;
+    }
+
     // lay ban sao de thi theo vi tri trong danh sach
     public DeThi docPhanTu(int i) { return (i < 0 || i >= soLuong) ? null : ds[i].saoChep(); }
 
@@ -131,14 +143,22 @@ public class DanhSachDeThi implements IDanhSach {
     // cac phuong thuc giao dien
     @Override
     public void nhapTimKiem() {
-        int vt = timViTri(NhapChuan.docChuoiKhongRong("Nhap ma de thi can tim"));
-        if (vt == -1 || !QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) { System.out.println("Khong tim thay de thi!"); return; }
-        DanhSachDeThi dsTam = new DanhSachDeThi();
-        dsTam.them(ds[vt]);
+        System.out.println("1. Tim theo ma de thi\n2. Tim theo ten de thi");
+        int chon = NhapChuan.docSoNguyenTrongKhoang("Chon", 1, 2);
+        DanhSachDeThi dsTam;
+        if (chon == 1) {
+            DeThi dt = timKiemMa(NhapChuan.docChuoiKhongRong("Nhap ma de thi"));
+            if (dt == null || !QuanLyDanhSach.coQuyen(dt.getMaGV())) { System.out.println("Khong tim thay de thi!"); return; }
+            dsTam = new DanhSachDeThi();
+            dsTam.them(dt);
+        } else {
+            dsTam = timKiemTen(NhapChuan.docChuoiKhongRong("Nhap ten de thi can tim"));
+            if (dsTam.getSoLuong() == 0) { System.out.println("Khong tim thay de thi!"); return; }
+        }
         dsTam.xuatDanhSach();
     }
 
-    // them, sua, xoa
+    // them, sua, xoa tu ban phim
     @Override
     public void nhapThem() {
         XuLyThi.taoDeThi();

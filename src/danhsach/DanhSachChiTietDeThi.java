@@ -91,7 +91,7 @@ public class DanhSachChiTietDeThi implements IChiTietDanhSach {
         }
     }
 
-    // dem so chi tiet thuoc mot ma de thi
+    // dem so chi tiet de thi thuoc mot ma de thi
     @Override
     public int demTheoMa(String maDe) {
         int dem = 0;
