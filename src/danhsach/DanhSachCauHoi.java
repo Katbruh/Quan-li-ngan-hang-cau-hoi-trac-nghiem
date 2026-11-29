@@ -130,7 +130,7 @@ public class DanhSachCauHoi implements IDanhSach {
     public void nhapTimKiem() {
         String ma = NhapChuan.docChuoiKhongRong("Nhap ma cau hoi can tim");
         int vt = timViTri(ma);
-        if (vt == -1) { System.out.println("Khong tim thay cau hoi!"); return; }
+        if (vt == -1 || !QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) { System.out.println("Khong tim thay cau hoi!"); return; }
         DanhSachCauHoi dsTam = new DanhSachCauHoi();
         dsTam.them(ds[vt]);
         dsTam.xuatDanhSach();
@@ -167,8 +167,7 @@ public class DanhSachCauHoi implements IDanhSach {
             if (ma.isEmpty()) break;
             int vt = timViTri(ma);
             if (vt == -1) { System.out.println("Khong tim thay cau hoi!"); }
-            else if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien
-                    && !ds[vt].getMaGV().equalsIgnoreCase(QuanLyDanhSach.nguoiDungHienTai.getMa())) {
+            else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc sua cau hoi cua minh!");
             } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCH())) {
                 System.out.println("Khong the sua! Cau hoi dang co trong de thi.");
@@ -186,8 +185,7 @@ public class DanhSachCauHoi implements IDanhSach {
             if (ma.isEmpty()) break;
             int vt = timViTri(ma);
             if (vt == -1) { System.out.println("Khong tim thay cau hoi!"); }
-            else if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien
-                    && !ds[vt].getMaGV().equalsIgnoreCase(QuanLyDanhSach.nguoiDungHienTai.getMa())) {
+            else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc xoa cau hoi cua minh!");
             } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCH())) {
                 System.out.println("Khong the xoa! Cau hoi dang co trong de thi.");
@@ -201,13 +199,12 @@ public class DanhSachCauHoi implements IDanhSach {
     // xuat danh sach voi cac dong du lieu duoc format bang
     @Override
     public void xuatDanhSach() {
-        String maGV = QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien ? QuanLyDanhSach.nguoiDungHienTai.getMa() : null;
         String[][] bang = new String[1][6];
         bang[0] = new String[]{"Ma CH", "Ma mon", "Noi dung", "Ma GV", "Loai", "Dap an"};
         for (int i = 0; i < soLuong; i++) {
-            if (maGV != null && !ds[i].getMaGV().equalsIgnoreCase(maGV)) continue;
-            bang = Arrays.copyOf(bang, bang.length + 1);
-            bang[bang.length - 1] = ds[i].xuat();
+            if (!QuanLyDanhSach.coQuyen(ds[i].getMaGV())) continue;
+            bang = Arrays.copyOf(bang, bang.length + 1); // nới thêm 1 dòng
+            bang[bang.length - 1] = ds[i].xuat(); //đa hình: tùy theo câu hỏi loại j xuất loại và đáp án tương ứng
         }
         FormatBang.inBangDuLieu("DANH SACH CAU HOI", bang);
         System.out.println("So luong: " + (bang.length - 1));

@@ -3,7 +3,6 @@ package mohinh;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.util.Locale;
 import rangbuoc.ITruyXuatMoHinh;
 import tienich.NhapChuan;
 
@@ -44,7 +43,7 @@ public class ChiTietKetQua implements ITruyXuatMoHinh {
 
     @Override
     public String[] xuat() {
-        return new String[]{maKQ, maCH, traLoi, dapAnDung, String.format(Locale.US, "%.2f", diemDatDuoc)};
+        return new String[]{maKQ, maCH, traLoi, dapAnDung, String.format("%.2f", diemDatDuoc)};
     }
 
     @Override

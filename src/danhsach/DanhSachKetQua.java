@@ -7,7 +7,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.Locale;
 import mohinh.KetQuaThi;
 import rangbuoc.ITruyVanDanhSach;
 import tienich.FormatBang;
@@ -148,9 +147,9 @@ public class DanhSachKetQua implements ITruyVanDanhSach {
         int chon = NhapChuan.docSoNguyenTrongKhoang("Tim theo (1: Ma KQ, 2: Ma de, 3: Ma SV, 4: Diem)", 1, 4);
         DanhSachKetQua dsTam = new DanhSachKetQua();
         if (chon == 4) {
-            String target = String.format(Locale.US, "%.2f", NhapChuan.docSoThucKhongAm("Nhap diem can tim"));
+            String target = String.format("%.2f", NhapChuan.docSoThucKhongAm("Nhap diem can tim"));
             for (int i = 0; i < soLuong; i++) {
-                if (String.format(Locale.US, "%.2f", ds[i].getDiem()).equals(target)) dsTam.them(ds[i]);
+                if (String.format("%.2f", ds[i].getDiem()).equals(target)) dsTam.them(ds[i]);
             }
         } else {
             String key = NhapChuan.docChuoiKhongRong("Nhap ma can tim");

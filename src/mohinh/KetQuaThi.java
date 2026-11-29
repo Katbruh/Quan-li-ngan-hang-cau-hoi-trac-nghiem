@@ -4,7 +4,6 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.Locale;
 import rangbuoc.ITruyXuatMoHinh;
 import tienich.NhapChuan;
 
@@ -58,7 +57,7 @@ public class KetQuaThi implements ITruyXuatMoHinh {
     @Override
     public String[] xuat() {
         String ngay = ngayThi == null ? "" : ngayThi.format(NhapChuan.DINH_DANG);
-        return new String[]{maKQ, maSV, maDe, ngay, soCauDung + "/" + tongSoCau, String.format(Locale.US, "%.2f", diem), thoiGianGiay + "s"};
+        return new String[]{maKQ, maSV, maDe, ngay, soCauDung + "/" + tongSoCau, String.format("%.2f", diem), thoiGianGiay + "s"};
     }
 
     @Override

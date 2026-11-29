@@ -138,7 +138,7 @@ public class DanhSachDeThi implements IDanhSach {
     @Override
     public void nhapTimKiem() {
         int vt = timViTri(NhapChuan.docChuoiKhongRong("Nhap ma de thi can tim"));
-        if (vt == -1) { System.out.println("Khong tim thay de thi!"); return; }
+        if (vt == -1 || !QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) { System.out.println("Khong tim thay de thi!"); return; }
         DanhSachDeThi dsTam = new DanhSachDeThi();
         dsTam.them(ds[vt]);
         dsTam.xuatDanhSach();
@@ -157,8 +157,7 @@ public class DanhSachDeThi implements IDanhSach {
             if (ma.isEmpty()) break;
             int vt = timViTri(ma);
             if (vt == -1) { System.out.println("Khong tim thay de thi!"); }
-            else if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien
-                    && !ds[vt].getMaGV().equalsIgnoreCase(QuanLyDanhSach.nguoiDungHienTai.getMa())) {
+            else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc sua de thi cua minh!");
             } else if (QuanLyDanhSach.DS_KETQUA.kiemTraTonTaiDeThi(ds[vt].getMaDe())) {
                 System.out.println("Khong the sua! De thi da co sinh vien thi.");
@@ -185,8 +184,7 @@ public class DanhSachDeThi implements IDanhSach {
             if (ma.isEmpty()) break;
             int vt = timViTri(ma);
             if (vt == -1) { System.out.println("Khong tim thay de thi!"); }
-            else if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien
-                    && !ds[vt].getMaGV().equalsIgnoreCase(QuanLyDanhSach.nguoiDungHienTai.getMa())) {
+            else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc xoa de thi cua minh!");
             } else if (QuanLyDanhSach.DS_KETQUA.kiemTraTonTaiDeThi(ds[vt].getMaDe())) {
                 System.out.println("Khong the xoa! De thi da co sinh vien thi.");
@@ -202,11 +200,10 @@ public class DanhSachDeThi implements IDanhSach {
     // xuat danh sach voi cac dong du lieu duoc format bang
     @Override
     public void xuatDanhSach() {
-        String maGV = QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien ? QuanLyDanhSach.nguoiDungHienTai.getMa() : null;
         String[][] bang = new String[1][9];
         bang[0] = new String[]{"Ma de", "Ten de", "Ma mon", "Loai", "Thoi gian", "Ngay thi", "Ky thi", "Doi tuong", "Ma GV"};
         for (int i = 0; i < soLuong; i++) {
-            if (maGV != null && !ds[i].getMaGV().equalsIgnoreCase(maGV)) continue;
+            if (!QuanLyDanhSach.coQuyen(ds[i].getMaGV())) continue;
             bang = Arrays.copyOf(bang, bang.length + 1);
             bang[bang.length - 1] = ds[i].xuat();
         }

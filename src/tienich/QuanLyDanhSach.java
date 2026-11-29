@@ -9,8 +9,10 @@ import danhsach.DanhSachNguoiDung;
 import java.io.IOException;
 import java.util.Arrays;
 import mohinh.CauHoi;
+import mohinh.GiangVien;
 import mohinh.KetQuaThi;
 import mohinh.NguoiDung;
+import mohinh.QuanTriVien;
 import rangbuoc.IChiTietDanhSach;
 import rangbuoc.IDanhSach;
 import rangbuoc.ITruyVanDanhSach;
@@ -32,6 +34,13 @@ public final class QuanLyDanhSach {
     public static final IChiTietDanhSach[] DANHSACHCHITIET = {DS_CHITIETDETHI, DS_CHITIETKETQUA};
 
     private QuanLyDanhSach() {
+    }
+
+    // chi QTV co toan quyen, GV chi co quyen tren du lieu cua maGV minh, SV va null la false
+    public static boolean coQuyen(String maGV) {
+        if (nguoiDungHienTai instanceof QuanTriVien) return true;
+        return nguoiDungHienTai instanceof GiangVien
+                && nguoiDungHienTai.getMa().equalsIgnoreCase(maGV);
     }
 
     // nap du lieu tu 6 file nhi phan khi khoi dong
