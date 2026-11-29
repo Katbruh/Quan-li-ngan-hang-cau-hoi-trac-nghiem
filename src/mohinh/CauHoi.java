@@ -53,7 +53,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
 
     @Override
     public String[] xuat() {
-        return new String[]{maCH, maMonHoc, catChuoi(noiDung, 35), maGV};
+        return new String[]{maCH, maMonHoc, catChuoi(noiDung, 60), maGV};
     }
 
     @Override

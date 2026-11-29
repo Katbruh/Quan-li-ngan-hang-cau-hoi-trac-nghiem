@@ -39,9 +39,8 @@ public class DanhSachCauHoi implements IDanhSach {
             dos.writeInt(ds[i].getLoaiCauHoi());
             ds[i].ghiFile(dos);
         }
-        dos.close();
+        dos.close(); //tránh tình trạng mất dữ liệu hoặc lỗi file khi tắt chương trình
     }
-
 
     //[ 250 ] [ 1 ] [ "M001" ] [ "OOP" ] ... [ 2 ] [ "N001" ] ...
     //   ^
@@ -53,7 +52,7 @@ public class DanhSachCauHoi implements IDanhSach {
         DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSCH));
         soLuong = dis.readInt();
         ds = new CauHoi[soLuong];
-        for (int i = 0; i < soLuong; i++) {
+        for (int i = 0; i < soLuong; i++) { 
             int loai = dis.readInt();
             if (loai != 1 && loai != 2) throw new IOException("Loai cau hoi khong hop le: " + loai);
             ds[i] = (loai == 1) ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
