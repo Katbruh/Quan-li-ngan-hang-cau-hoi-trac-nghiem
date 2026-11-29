@@ -17,18 +17,18 @@
 Hệ thống áp dụng phân quyền 2 tầng: điều hướng menu theo loại tài khoản (`QuanTriVien`, `GiangVien`, `SinhVien`) và kiểm tra quyền sở hữu dữ liệu theo mã giảng viên qua `QuanLyDanhSach.coQuyen(maGV)`.
 
 ### Quản trị viên (`QuanTriVien`)
-- **Quản lý Người dùng:** Xem bảng, thêm, sửa, xóa và tìm kiếm tài khoản (Quản trị viên, Giảng viên, Sinh viên); chặn xóa nếu giảng viên hoặc sinh viên đã phát sinh dữ liệu liên quan.
-- **Quản lý Câu hỏi:** Xem, thêm, sửa, xóa và tìm kiếm toàn bộ câu hỏi của mọi môn học và giảng viên; hỗ trợ 2 loại câu hỏi (Một đáp án `Mxxx`, Nhiều đáp án `Nxxx`); chặn sửa/xóa câu hỏi đang được sử dụng trong đề thi.
+- **Quản lý Người dùng:** Xem bảng, thêm, sửa, xóa và tìm kiếm tài khoản theo mã người dùng hoặc theo một phần họ tên (`timKiemMa`, `timKiemTen`); chặn xóa nếu giảng viên hoặc sinh viên đã phát sinh dữ liệu liên quan.
+- **Quản lý Câu hỏi:** Xem, thêm, sửa, xóa và tìm kiếm toàn bộ câu hỏi theo mã câu hỏi hoặc theo một phần nội dung (`timKiemMa`, `timKiemNoiDung`, tự hiển thị chi tiết 4 đáp án A–D khi khớp 1 câu); hỗ trợ 2 loại câu hỏi (Một đáp án `Mxxx`, Nhiều đáp án `Nxxx`); chặn sửa/xóa câu hỏi đang được sử dụng trong đề thi.
 - **Tạo đề thi:** Tạo đề mới theo môn học, loại câu hỏi, thời gian làm bài, ngày thi, kỳ thi và đối tượng giao đề; tự động bốc ngẫu nhiên câu hỏi từ ngân hàng và phân bổ điểm tối đa cho từng câu.
-- **Quản lý Đề thi:** Xem, thêm, sửa, xóa và tìm kiếm toàn bộ đề thi; khóa đổi môn/loại nếu đề đã có câu hỏi; xóa đề thi đồng thời xóa các bản ghi chi tiết đề thi kèm theo.
+- **Quản lý Đề thi:** Xem, thêm, sửa, xóa và tìm kiếm toàn bộ đề thi theo mã đề hoặc theo một phần tên đề (`timKiemMa`, `timKiemTen`); khóa đổi môn/loại nếu đề đã có câu hỏi; xóa đề thi đồng thời xóa các bản ghi chi tiết đề thi kèm theo.
 - **Xem kết quả & chi tiết bài làm:** Xem toàn bộ kết quả thi và tra cứu chi tiết từng câu trả lời theo mã kết quả (`maKQ`).
 - **Thống kê:** Truy cập đầy đủ 3 báo cáo thống kê.
 - **Xem chi tiết đề thi / chi tiết kết quả:** Xem danh sách và tìm kiếm theo mã đề, mã kết quả hoặc mã câu hỏi.
 
 ### Giảng viên (`GiangVien`)
-- **Quản lý Câu hỏi (của mình):** Xem, thêm, sửa, xóa và tìm kiếm câu hỏi thuộc mã giảng viên đăng nhập; khi thêm mới tự động gán `maGV` và `maMonHoc` theo giảng viên.
+- **Quản lý Câu hỏi (của mình):** Xem, thêm, sửa, xóa và tìm kiếm (theo mã hoặc nội dung) các câu hỏi thuộc mã giảng viên đăng nhập; khi thêm mới tự động gán `maGV` và `maMonHoc` theo giảng viên.
 - **Tạo đề thi:** Tạo đề thi mới và bốc câu hỏi từ ngân hàng.
-- **Quản lý Đề thi (của mình):** Xem, thêm, sửa, xóa và tìm kiếm các đề thi do mình phụ trách.
+- **Quản lý Đề thi (của mình):** Xem, thêm, sửa, xóa và tìm kiếm (theo mã đề hoặc tên đề) các đề thi do mình phụ trách.
 - **Xem kết quả đề thi:** Lọc và xem kết quả thi của sinh viên trên các đề thi do mình tạo.
 - **Thống kê:** Xem 3 báo cáo thống kê của hệ thống.
 

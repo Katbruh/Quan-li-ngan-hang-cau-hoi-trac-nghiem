@@ -96,6 +96,17 @@ public class DanhSachNguoiDung implements IDanhSach {
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
+    // tim danh sach nguoi dung chua tu khoa trong ho ten
+    public DanhSachNguoiDung timKiemTen(String tuKhoa) {
+        DanhSachNguoiDung dsTam = new DanhSachNguoiDung();
+        if (tuKhoa == null) return dsTam;
+        String key = tuKhoa.trim().toLowerCase();
+        for (int i = 0; i < soLuong; i++) {
+            if (ds[i].getHoTen().toLowerCase().contains(key)) dsTam.them(ds[i]);
+        }
+        return dsTam;
+    }
+
     // lay ban sao nguoi dung theo vi tri trong danh sach
     public NguoiDung docPhanTu(int i) {
         return (i < 0 || i >= soLuong) ? null : ds[i].saoChep();
@@ -134,10 +145,18 @@ public class DanhSachNguoiDung implements IDanhSach {
     // cac phuong thuc giao dien
     @Override
     public void nhapTimKiem() {
-        int vt = timViTri(NhapChuan.docChuoiKhongRong("Nhap ma nguoi dung can tim"));
-        if (vt == -1) { System.out.println("Khong tim thay nguoi dung!"); return; }
-        DanhSachNguoiDung dsTam = new DanhSachNguoiDung();
-        dsTam.them(ds[vt]);
+        System.out.println("1. Tim theo ma nguoi dung\n2. Tim theo ho ten");
+        int chon = NhapChuan.docSoNguyenTrongKhoang("Chon", 1, 2);
+        DanhSachNguoiDung dsTam;
+        if (chon == 1) {
+            NguoiDung nd = timKiemMa(NhapChuan.docChuoiKhongRong("Nhap ma nguoi dung"));
+            if (nd == null) { System.out.println("Khong tim thay nguoi dung!"); return; }
+            dsTam = new DanhSachNguoiDung();
+            dsTam.them(nd);
+        } else {
+            dsTam = timKiemTen(NhapChuan.docChuoiKhongRong("Nhap ho ten can tim"));
+            if (dsTam.getSoLuong() == 0) { System.out.println("Khong tim thay nguoi dung!"); return; }
+        }
         dsTam.xuatDanhSach();
     }
 
