@@ -6,4 +6,5 @@ out/
 .vscode/
 .DS_Store
 *.md
+!README.md
 .agents
