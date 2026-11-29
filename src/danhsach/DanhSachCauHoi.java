@@ -33,42 +33,41 @@ public class DanhSachCauHoi implements IDanhSach {
     // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
-        new File("data").mkdirs();
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCH))) {
-            dos.writeInt(soLuong);
-            for (int i = 0; i < soLuong; i++) {
-                dos.writeInt(ds[i].getLoaiCauHoi());
-                ds[i].ghiFile(dos);
-            }
+        DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCH));
+        dos.writeInt(soLuong);
+        for (int i = 0; i < soLuong; i++) {
+            dos.writeInt(ds[i].getLoaiCauHoi());
+            ds[i].ghiFile(dos);
         }
+        dos.close(); //tránh tình trạng mất dữ liệu hoặc lỗi file khi tắt chương trình
     }
+
+    //[ 250 ] [ 1 ] [ "M001" ] [ "OOP" ] ... [ 2 ] [ "N001" ] ...
+    //   ^
+    //đầu đọc lúc mới mở file, khi gọi dis.readInt() nó sẽ gán 4 byte tại vị trí hiện tại, sau đó di chuyển về sau 4 byte
 
     // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
-        File f = new File(LuuTru.FILEDSCH);
-        if (!f.exists()) { ds = new CauHoi[0]; soLuong = 0; return; }
-        try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new CauHoi[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
-                int loai = dis.readInt();
-                if (loai != 1 && loai != 2) throw new IOException("Loai cau hoi khong hop le: " + loai);
-                CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
-                ch.docFile(dis);
-                ds[soLuong++] = ch;
-            }
+        DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSCH));
+        soLuong = dis.readInt();
+        ds = new CauHoi[soLuong];
+        for (int i = 0; i < soLuong; i++) { 
+            int loai = dis.readInt();
+            if (loai != 1 && loai != 2) throw new IOException("Loai cau hoi khong hop le: " + loai);
+            ds[i] = (loai == 1) ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
+            ds[i].docFile(dis);
         }
+        dis.close();
     }
 
     // ======================================================
     // phuong thuc noi bo, dung de tao chuoi xu ly cho gon, dau vao phai duoc kiem tra truoc
     // tim vi tri cau hoi
-    private int timViTri(String maCH) {
-        if (maCH == null) return -1;
-        String key = maCH.trim();
-        for (int i = 0; i < soLuong; i++) { if (ds[i].getMaCH().equalsIgnoreCase(key)) return i; }
+    private int timViTri(String maCauHoi) {
+        if (maCauHoi == null) return -1;
+        String key = maCauHoi.trim();
+        for (int i = 0; i < soLuong; i++) { if (ds[i].getMaCauHoi().equalsIgnoreCase(key)) return i; }
         return -1;
     }
 
@@ -89,11 +88,11 @@ public class DanhSachCauHoi implements IDanhSach {
     // ======================================================
     // cac phuong thuc giao tiep ra ben ngoai
     // kiem tra ma nay da ton tai trong danh sach chua, co roi thi tra ve true, chua thi false
-    public boolean kiemTraMa(String maCH) { return timViTri(maCH) != -1; }
+    public boolean kiemTraMa(String maCauHoi) { return timViTri(maCauHoi) != -1; }
 
     // tra ra ban sao cua cau hoi
-    public CauHoi timKiemMa(String maCH) {
-        int vt = timViTri(maCH);
+    public CauHoi timKiemMa(String maCauHoi) {
+        int vt = timViTri(maCauHoi);
         return vt == -1 ? null : ds[vt].saoChep();
     }
 
@@ -111,9 +110,9 @@ public class DanhSachCauHoi implements IDanhSach {
         String prefix = loai == 1 ? "M" : "N";
         int max = 0;
         for (int i = 0; i < soLuong; i++) {
-            String ma = ds[i].getMaCH();
+            String ma = ds[i].getMaCauHoi();
             if (ma.startsWith(prefix)) {
-                try { int so = Integer.parseInt(ma.substring(prefix.length())); if (so > max) max = so; } catch (NumberFormatException e) {}
+                try { int so = Integer.parseInt(ma.substring(1)); if (so > max) max = so; } catch (NumberFormatException e) {}
             }
         }
         return prefix + String.format("%03d", max + 1);
@@ -142,8 +141,9 @@ public class DanhSachCauHoi implements IDanhSach {
     public void nhapThem() {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);
         CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
-        ch.nhap();
-        ch.setMaCH(taoMaMoi(loai));
+        ch.nhap(); //nhap nd cauhoi, lua chon 1, 2 ,3 ,4, dap an dung (1) hoac cac dap an dung (2)
+        ch.setMaCauHoi(taoMaMoi(loai)); //tu tao ma moi theo loai cauhoi, vd: M001 (mot dap an) hoac N001 (nhieu dapan)
+        // gan maGV va maMonHoc theo quyen dang nhap
         if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien) {
             GiangVien gv = (GiangVien) QuanLyDanhSach.nguoiDungHienTai;
             ch.setMaGV(gv.getMa());
@@ -157,7 +157,7 @@ public class DanhSachCauHoi implements IDanhSach {
             ch.setMaGV(maGV);
         }
         them(ch);
-        System.out.println("Da them cau hoi: " + ch.getMaCH());
+        System.out.println("Da them cau hoi: " + ch.getMaCauHoi());
     }
 
     @Override
@@ -169,7 +169,7 @@ public class DanhSachCauHoi implements IDanhSach {
             if (vt == -1) { System.out.println("Khong tim thay cau hoi!"); }
             else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc sua cau hoi cua minh!");
-            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCH())) {
+            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCauHoi())) {
                 System.out.println("Khong the sua! Cau hoi dang co trong de thi.");
             } else {
                 ds[vt].nhap();
@@ -187,7 +187,7 @@ public class DanhSachCauHoi implements IDanhSach {
             if (vt == -1) { System.out.println("Khong tim thay cau hoi!"); }
             else if (!QuanLyDanhSach.coQuyen(ds[vt].getMaGV())) {
                 System.out.println("Ban chi duoc xoa cau hoi cua minh!");
-            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCH())) {
+            } else if (QuanLyDanhSach.DS_CHITIETDETHI.kiemTraTonTaiCauHoi(ds[vt].getMaCauHoi())) {
                 System.out.println("Khong the xoa! Cau hoi dang co trong de thi.");
             } else {
                 xoa(vt);
@@ -203,8 +203,8 @@ public class DanhSachCauHoi implements IDanhSach {
         bang[0] = new String[]{"Ma CH", "Ma mon", "Noi dung", "Ma GV", "Loai", "Dap an"};
         for (int i = 0; i < soLuong; i++) {
             if (!QuanLyDanhSach.coQuyen(ds[i].getMaGV())) continue;
-            bang = Arrays.copyOf(bang, bang.length + 1); // nới thêm 1 dòng
-            bang[bang.length - 1] = ds[i].xuat(); //đa hình: tùy theo câu hỏi loại j xuất loại và đáp án tương ứng
+            bang = Arrays.copyOf(bang, bang.length + 1);
+            bang[bang.length - 1] = ds[i].xuat();
         }
         FormatBang.inBangDuLieu("DANH SACH CAU HOI", bang);
         System.out.println("So luong: " + (bang.length - 1));

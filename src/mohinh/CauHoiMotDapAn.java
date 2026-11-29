@@ -15,8 +15,8 @@ public class CauHoiMotDapAn extends CauHoi {
         this.dapAnDung = 'A';
     }
 
-    public CauHoiMotDapAn(String maCH, String maMonHoc, String noiDung, String ndA, String ndB, String ndC, String ndD, String maGV, char dapAnDung) {
-        super(maCH, maMonHoc, noiDung, ndA, ndB, ndC, ndD, maGV);
+    public CauHoiMotDapAn(String maCauHoi, String maMonHoc, String noiDung, String ndA, String ndB, String ndC, String ndD, String maGV, char dapAnDung) {
+        super(maCauHoi, maMonHoc, noiDung, ndA, ndB, ndC, ndD, maGV);
         if (!setDapAnDung(dapAnDung)) this.dapAnDung = 'A';
     }
 

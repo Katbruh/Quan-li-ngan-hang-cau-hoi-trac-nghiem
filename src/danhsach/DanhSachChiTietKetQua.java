@@ -2,7 +2,6 @@ package danhsach;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -40,28 +39,23 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
     // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
-        new File("data").mkdirs();
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCTKQ))) {
-            dos.writeInt(soLuong);
-            for (int i = 0; i < soLuong; i++) ds[i].ghiFile(dos);
-        }
+        DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSCTKQ));
+        dos.writeInt(soLuong);
+        for (int i = 0; i < soLuong; i++) ds[i].ghiFile(dos);
+        dos.close();
     }
 
     // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
-        File f = new File(LuuTru.FILEDSCTKQ);
-        if (!f.exists()) { ds = new ChiTietKetQua[0]; soLuong = 0; return; }
-        try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new ChiTietKetQua[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
-                ChiTietKetQua ct = new ChiTietKetQua();
-                ct.docFile(dis);
-                ds[soLuong++] = ct;
-            }
+        DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSCTKQ));
+        soLuong = dis.readInt();
+        ds = new ChiTietKetQua[soLuong];
+        for (int i = 0; i < soLuong; i++) {
+            ds[i] = new ChiTietKetQua();
+            ds[i].docFile(dis);
         }
+        dis.close();
     }
 
     // ======================================================
@@ -119,9 +113,9 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
     }
 
     // tim ban sao chi tiet theo ma ket qua va ma cau hoi
-    public ChiTietKetQua timKiemNhieuMa(String maKQ, String maCH) {
+    public ChiTietKetQua timKiemNhieuMa(String maKQ, String maCauHoi) {
         for (int i = 0; i < soLuong; i++) {
-            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && ds[i].getMaCH().equalsIgnoreCase(maCH)) {
+            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && ds[i].getMaCauHoi().equalsIgnoreCase(maCauHoi)) {
                 return ds[i].saoChep();
             }
         }
@@ -133,10 +127,10 @@ public class DanhSachChiTietKetQua implements IChiTietDanhSach {
     @Override
     public void nhapTimKiem() {
         String maKQ = NhapChuan.docChuoiKhongRong("Nhap ma ket qua");
-        String maCH = NhapChuan.docChuoi("Nhap ma cau hoi (Enter de xem tat ca)");
+        String maCauHoi = NhapChuan.docChuoi("Nhap ma cau hoi (Enter de xem tat ca)");
         DanhSachChiTietKetQua dsTam = new DanhSachChiTietKetQua();
         for (int i = 0; i < soLuong; i++) {
-            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && (maCH.isEmpty() || ds[i].getMaCH().equalsIgnoreCase(maCH))) {
+            if (ds[i].getMaKQ().equalsIgnoreCase(maKQ) && (maCauHoi.isEmpty() || ds[i].getMaCauHoi().equalsIgnoreCase(maCauHoi))) {
                 dsTam.them(ds[i]);
             }
         }

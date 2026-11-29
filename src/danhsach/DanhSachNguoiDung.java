@@ -35,32 +35,28 @@ public class DanhSachNguoiDung implements IDanhSach {
     // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
-        new File("data").mkdirs();
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSND))) {
-            dos.writeInt(soLuong);
-            for (int i = 0; i < soLuong; i++) {
-                dos.writeInt(ds[i] instanceof SinhVien ? 1 : 2);
-                ds[i].ghiFile(dos);
-            }
+        DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSND));
+        dos.writeInt(soLuong);
+        for (int i = 0; i < soLuong; i++) {
+            dos.writeInt(ds[i] instanceof SinhVien ? 1 : 2);
+            ds[i].ghiFile(dos);
         }
+        dos.close();
     }
 
     // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
-        File f = new File(LuuTru.FILEDSND);
-        if (!f.exists()) { ds = new NguoiDung[0]; soLuong = 0; return; }
-        try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new NguoiDung[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
-                int loai = dis.readInt();
-                NguoiDung nd = loai == 1 ? new SinhVien() : new GiangVien();
-                nd.docFile(dis);
-                ds[soLuong++] = nd;
-            }
+        DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSND));
+        soLuong = dis.readInt();
+        ds = new NguoiDung[soLuong];
+        for (int i = 0; i < soLuong; i++) {
+            int loai = dis.readInt();
+            if (loai != 1 && loai != 2) throw new IOException("Loai nguoi dung khong hop le: " + loai);
+            ds[i] = (loai == 1) ? new SinhVien() : new GiangVien();
+            ds[i].docFile(dis);
         }
+        dis.close();
     }
 
     // ======================================================
@@ -191,6 +187,7 @@ public class DanhSachNguoiDung implements IDanhSach {
             if (vt == -1) { System.out.println("Khong tim thay nguoi dung!"); }
             else {
                 String ma = ds[vt].getMa();
+                // chan xoa neu GV hoac SV da co du lieu lien quan
                 if (ds[vt] instanceof GiangVien && (QuanLyDanhSach.DS_CAUHOI.kiemTraTonTaiGiangVien(ma)
                         || QuanLyDanhSach.DS_DETHI.kiemTraTonTaiGiangVien(ma))) {
                     System.out.println("Khong the xoa! Giang vien dang co cau hoi hoac de thi.");

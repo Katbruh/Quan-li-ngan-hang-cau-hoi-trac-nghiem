@@ -10,6 +10,7 @@ public final class XuLyThi {
 
     // tao de thi moi va chon ngau nhien cau hoi khong trung
     public static void taoDeThi() {
+        // buoc 1: xac dinh giang vien, mon hoc va loai cau hoi
         boolean laGV = QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien;
         String maGV = laGV ? QuanLyDanhSach.nguoiDungHienTai.getMa() : NhapChuan.docChuoiKhongRong("Ma giang vien");
         if (!laGV && !(QuanLyDanhSach.DS_NGUOIDUNG.timKiemMa(maGV) instanceof GiangVien)) {
@@ -19,6 +20,8 @@ public final class XuLyThi {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);
         String tenDe = NhapChuan.docChuoiKhongRong("Ten de thi");
         String maMon = laGV ? ((GiangVien) QuanLyDanhSach.nguoiDungHienTai).getMaMonHoc() : NhapChuan.docChuoiKhongRong("Ma mon hoc");
+
+        // buoc 2: loc mang cau hoi nguon phu hop tu DS_CAUHOI
         CauHoi[] nguon = new CauHoi[0];
         for (int i = 0; i < QuanLyDanhSach.DS_CAUHOI.getSoLuong(); i++) {
             CauHoi ch = QuanLyDanhSach.DS_CAUHOI.docPhanTu(i);
@@ -29,6 +32,8 @@ public final class XuLyThi {
             }
         }
         if (nguon.length == 0) { System.out.println("Khong co cau hoi phu hop!"); return; }
+
+        // buoc 3: nhap thong tin de thi va luu vao DS_DETHI
         int thoiGian = NhapChuan.docSoNguyenTrongKhoang("Thoi gian lam bai (phut)", 1, 300);
         LocalDateTime ngayThi = NhapChuan.docNgayGio("Ngay thi");
         String maKyThi = NhapChuan.docChuoiKhongRong("Ma ky thi");
@@ -45,6 +50,8 @@ public final class XuLyThi {
         String maDe = QuanLyDanhSach.DS_DETHI.taoMaMoi();
         DeThi de = new DeThi(maDe, tenDe, maMon, loai, thoiGian, ngayThi, LocalDateTime.now(), maKyThi, loaiDT, doiTuong, maGV);
         QuanLyDanhSach.DS_DETHI.themVaoDanhSach(de);
+
+        // buoc 4: boc ngau nhien cau hoi khong trung vao DS_CHITIETDETHI va luu file
         boolean[] daChon = new boolean[nguon.length];
         Random rand = new Random();
         double diemToiDa = 10.0 / soCau;
@@ -53,7 +60,7 @@ public final class XuLyThi {
             int idx = rand.nextInt(nguon.length);
             if (!daChon[idx]) {
                 daChon[idx] = true;
-                QuanLyDanhSach.DS_CHITIETDETHI.themVaoDanhSach(new ChiTietDeThi(maDe, nguon[idx].getMaCH(), diemToiDa));
+                QuanLyDanhSach.DS_CHITIETDETHI.themVaoDanhSach(new ChiTietDeThi(maDe, nguon[idx].getMaCauHoi(), diemToiDa));
                 daLay++;
             }
         }
@@ -63,6 +70,7 @@ public final class XuLyThi {
 
     // to chuc cho sinh vien lam bai thi va tu dong cham diem
     public static void lamBaiThi(SinhVien sv) {
+        // buoc 1: loc danh sach de thi duoc giao cho sinh vien
         DeThi[] dsGiao = new DeThi[0];
         for (int i = 0; i < QuanLyDanhSach.DS_DETHI.getSoLuong(); i++) {
             DeThi de = QuanLyDanhSach.DS_DETHI.docPhanTu(i);
@@ -74,6 +82,8 @@ public final class XuLyThi {
             }
         }
         if (dsGiao.length == 0) { System.out.println("Khong co de thi nao duoc giao!"); return; }
+
+        // buoc 2: chon de thi va kiem tra chan thi lai
         System.out.println("\n=== DANH SACH DE THI DUOC GIAO ===");
         for (int i = 0; i < dsGiao.length; i++) {
             String tt = QuanLyDanhSach.DS_KETQUA.daThi(sv.getMaSV(), dsGiao[i].getMaDe()) ? "[DA THI]" : "[CHUA THI]";
@@ -92,13 +102,15 @@ public final class XuLyThi {
         if (QuanLyDanhSach.DS_KETQUA.daThi(sv.getMaSV(), deChon.getMaDe())) { System.out.println("Ban da thi de nay roi, khong duoc thi lai!"); return; }
         ChiTietDeThi[] dsCT = QuanLyDanhSach.DS_CHITIETDETHI.layTheoMaDe(deChon.getMaDe());
         if (dsCT.length == 0) { System.out.println("De thi chua co cau hoi!"); return; }
+
+        // buoc 3: duyet tung cau hoi, goi da hinh chamDiem va kiem tra het gio
         String maKQ = QuanLyDanhSach.DS_KETQUA.taoMaMoi();
         long batDau = System.currentTimeMillis();
         long gioiHanMs = deChon.getThoiGian() * 60000L;
         int soCauDung = 0;
         double tongDiem = 0;
         for (int i = 0; i < dsCT.length; i++) {
-            CauHoi ch = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[i].getMaCH());
+            CauHoi ch = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[i].getMaCauHoi());
             if (ch == null) continue;
             System.out.println("\n--- Cau " + (i + 1) + "/" + dsCT.length + " ---");
             ch.xuatChiTiet();
@@ -106,16 +118,18 @@ public final class XuLyThi {
             double diemDat = ch.chamDiem(traLoi, dsCT[i].getDiemToiDa());
             tongDiem += diemDat;
             if (Math.abs(diemDat - dsCT[i].getDiemToiDa()) < 1e-6) soCauDung++;
-            QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, ch.getMaCH(), traLoi, ch.getDapAnChuan(), diemDat));
+            QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, ch.getMaCauHoi(), traLoi, ch.getDapAnChuan(), diemDat));
             if ((System.currentTimeMillis() - batDau) >= gioiHanMs) {
                 System.out.println("Da het thoi gian lam bai! He thong tu dong nop bai.");
                 for (int j = i + 1; j < dsCT.length; j++) {
-                    CauHoi con = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[j].getMaCH());
-                    QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, dsCT[j].getMaCH(), "", con == null ? "" : con.getDapAnChuan(), 0));
+                    CauHoi con = QuanLyDanhSach.DS_CAUHOI.timKiemMa(dsCT[j].getMaCauHoi());
+                    QuanLyDanhSach.DS_CHITIETKETQUA.themVaoDanhSach(new ChiTietKetQua(maKQ, dsCT[j].getMaCauHoi(), "", con == null ? "" : con.getDapAnChuan(), 0));
                 }
                 break;
             }
         }
+
+        // buoc 4: luu KetQuaThi, ghi file va in tong ket diem
         long thoiGianGiay = (System.currentTimeMillis() - batDau) / 1000L;
         KetQuaThi kq = new KetQuaThi(maKQ, sv.getMaSV(), deChon.getMaDe(), LocalDateTime.now(), soCauDung, dsCT.length, tongDiem, thoiGianGiay);
         QuanLyDanhSach.DS_KETQUA.themVaoDanhSach(kq);
@@ -135,11 +149,13 @@ public final class XuLyThi {
 
     // loc ket qua theo ma de, mssv, tat ca hoac diem
     public static void xemKetQuaTheoBoLoc(String maGV, boolean laQTV) {
+        // chon tieu chi loc (ma de, mssv, tat ca hoac diem)
         int chon = NhapChuan.docSoNguyenTrongKhoang("Loc theo (1: Ma de, 2: MSSV, 3: Tat ca, 4: Diem)", 1, 4);
         String key = (chon == 1 || chon == 2) ? NhapChuan.docChuoiKhongRong("Nhap ma can loc") : "";
         String diemStr = chon == 4 ? String.format("%.2f", NhapChuan.docSoThucKhongAm("Nhap diem can tim")) : "";
         String[][] bang = new String[1][7];
         bang[0] = new String[]{"Ma KQ", "Ma SV", "Ma de", "Ngay thi", "Dung/Tong", "Diem", "Thoi gian"};
+        // duyet DS_KETQUA, loc theo quyen GV/QTV va tieu chi da chon
         for (int i = 0; i < QuanLyDanhSach.DS_KETQUA.getSoLuong(); i++) {
             KetQuaThi kq = QuanLyDanhSach.DS_KETQUA.docPhanTu(i);
             if (!laQTV) {

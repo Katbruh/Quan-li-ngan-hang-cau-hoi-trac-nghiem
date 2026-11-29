@@ -2,7 +2,6 @@ package danhsach;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -43,28 +42,23 @@ public class DanhSachDeThi implements IDanhSach {
     // ghi du lieu danh sach xuong file
     @Override
     public void xuatDanhSachRaFile() throws IOException {
-        new File("data").mkdirs();
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSDT))) {
-            dos.writeInt(soLuong);
-            for (int i = 0; i < soLuong; i++) ds[i].ghiFile(dos);
-        }
+        DataOutputStream dos = new DataOutputStream(new FileOutputStream(LuuTru.FILEDSDT));
+        dos.writeInt(soLuong);
+        for (int i = 0; i < soLuong; i++) ds[i].ghiFile(dos);
+        dos.close();
     }
 
     // doc du lieu danh sach vao chuong trinh
     @Override
     public void nhapDanhSachTuFile() throws IOException {
-        File f = new File(LuuTru.FILEDSDT);
-        if (!f.exists()) { ds = new DeThi[0]; soLuong = 0; return; }
-        try (DataInputStream dis = new DataInputStream(new FileInputStream(f))) {
-            int n = dis.readInt();
-            ds = new DeThi[n > 0 ? n : 0];
-            soLuong = 0;
-            for (int i = 0; i < n; i++) {
-                DeThi dt = new DeThi();
-                dt.docFile(dis);
-                ds[soLuong++] = dt;
-            }
+        DataInputStream dis = new DataInputStream(new FileInputStream(LuuTru.FILEDSDT));
+        soLuong = dis.readInt();
+        ds = new DeThi[soLuong];
+        for (int i = 0; i < soLuong; i++) {
+            ds[i] = new DeThi();
+            ds[i].docFile(dis);
         }
+        dis.close();
     }
 
     // ======================================================
@@ -162,6 +156,7 @@ public class DanhSachDeThi implements IDanhSach {
             } else if (QuanLyDanhSach.DS_KETQUA.kiemTraTonTaiDeThi(ds[vt].getMaDe())) {
                 System.out.println("Khong the sua! De thi da co sinh vien thi.");
             } else {
+                // giu nguyen mon va loai neu de da co cau hoi
                 String maMonCu = ds[vt].getMaMonHoc();
                 int loaiCu = ds[vt].getLoaiCauHoi();
                 boolean daCoCau = QuanLyDanhSach.DS_CHITIETDETHI.demTheoMa(ds[vt].getMaDe()) > 0;
@@ -189,6 +184,7 @@ public class DanhSachDeThi implements IDanhSach {
             } else if (QuanLyDanhSach.DS_KETQUA.kiemTraTonTaiDeThi(ds[vt].getMaDe())) {
                 System.out.println("Khong the xoa! De thi da co sinh vien thi.");
             } else {
+                // xoa de thi dong thoi xoa chi tiet de kem theo
                 String maDe = ds[vt].getMaDe();
                 xoa(vt);
                 QuanLyDanhSach.DS_CHITIETDETHI.xoaTheoMa(maDe);

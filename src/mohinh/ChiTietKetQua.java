@@ -8,22 +8,22 @@ import tienich.NhapChuan;
 
 public class ChiTietKetQua implements ITruyXuatMoHinh {
     private String maKQ;
-    private String maCH;
+    private String maCauHoi;
     private String traLoi;
     private String dapAnDung;
     private double diemDatDuoc;
 
     public ChiTietKetQua() {
         this.maKQ = "";
-        this.maCH = "";
+        this.maCauHoi = "";
         this.traLoi = "";
         this.dapAnDung = "";
         this.diemDatDuoc = 0;
     }
 
-    public ChiTietKetQua(String maKQ, String maCH, String traLoi, String dapAnDung, double diemDatDuoc) {
+    public ChiTietKetQua(String maKQ, String maCauHoi, String traLoi, String dapAnDung, double diemDatDuoc) {
         if (!setMaKQ(maKQ)) this.maKQ = "";
-        if (!setMaCH(maCH)) this.maCH = "";
+        if (!setMaCauHoi(maCauHoi)) this.maCauHoi = "";
         if (!setTraLoi(traLoi)) this.traLoi = "";
         if (!setDapAnDung(dapAnDung)) this.dapAnDung = "";
         if (!setDiemDatDuoc(diemDatDuoc)) this.diemDatDuoc = 0;
@@ -31,7 +31,7 @@ public class ChiTietKetQua implements ITruyXuatMoHinh {
 
     public ChiTietKetQua(ChiTietKetQua x) {
         this.maKQ = x.maKQ;
-        this.maCH = x.maCH;
+        this.maCauHoi = x.maCauHoi;
         this.traLoi = x.traLoi;
         this.dapAnDung = x.dapAnDung;
         this.diemDatDuoc = x.diemDatDuoc;
@@ -43,13 +43,13 @@ public class ChiTietKetQua implements ITruyXuatMoHinh {
 
     @Override
     public String[] xuat() {
-        return new String[]{maKQ, maCH, traLoi, dapAnDung, String.format("%.2f", diemDatDuoc)};
+        return new String[]{maKQ, maCauHoi, traLoi, dapAnDung, String.format("%.2f", diemDatDuoc)};
     }
 
     @Override
     public ITruyXuatMoHinh nhap() {
         setMaKQ(NhapChuan.docChuoiKhongRong("Ma ket qua"));
-        setMaCH(NhapChuan.docChuoiKhongRong("Ma cau hoi"));
+        setMaCauHoi(NhapChuan.docChuoiKhongRong("Ma cau hoi"));
         setTraLoi(NhapChuan.docChuoi("Tra loi"));
         setDapAnDung(NhapChuan.docChuoiKhongRong("Dap an dung"));
         setDiemDatDuoc(NhapChuan.docSoThucKhongAm("Diem dat duoc"));
@@ -59,7 +59,7 @@ public class ChiTietKetQua implements ITruyXuatMoHinh {
     @Override
     public void ghiFile(DataOutputStream dos) throws IOException {
         dos.writeUTF(maKQ == null ? "" : maKQ);
-        dos.writeUTF(maCH == null ? "" : maCH);
+        dos.writeUTF(maCauHoi == null ? "" : maCauHoi);
         dos.writeUTF(traLoi == null ? "" : traLoi);
         dos.writeUTF(dapAnDung == null ? "" : dapAnDung);
         dos.writeDouble(diemDatDuoc);
@@ -68,14 +68,14 @@ public class ChiTietKetQua implements ITruyXuatMoHinh {
     @Override
     public void docFile(DataInputStream dis) throws IOException {
         this.maKQ = dis.readUTF();
-        this.maCH = dis.readUTF();
+        this.maCauHoi = dis.readUTF();
         this.traLoi = dis.readUTF();
         this.dapAnDung = dis.readUTF();
         this.diemDatDuoc = dis.readDouble();
     }
 
     public String getMaKQ() { return maKQ; }
-    public String getMaCH() { return maCH; }
+    public String getMaCauHoi() { return maCauHoi; }
     public String getTraLoi() { return traLoi; }
     public String getDapAnDung() { return dapAnDung; }
     public double getDiemDatDuoc() { return diemDatDuoc; }
@@ -86,9 +86,9 @@ public class ChiTietKetQua implements ITruyXuatMoHinh {
         return true;
     }
 
-    public boolean setMaCH(String maCH) {
-        if (maCH == null || maCH.trim().isEmpty()) return false;
-        this.maCH = maCH.trim();
+    public boolean setMaCauHoi(String maCauHoi) {
+        if (maCauHoi == null || maCauHoi.trim().isEmpty()) return false;
+        this.maCauHoi = maCauHoi.trim();
         return true;
     }
 

@@ -7,7 +7,7 @@ import rangbuoc.ITruyXuatMoHinh;
 import tienich.NhapChuan;
 
 public abstract class CauHoi implements ITruyXuatMoHinh {
-    protected String maCH;
+    protected String maCauHoi;
     protected String maMonHoc;
     protected String noiDung;
     protected String ndA;
@@ -17,7 +17,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
     protected String maGV;
 
     public CauHoi() {
-        this.maCH = "";
+        this.maCauHoi = "";
         this.maMonHoc = "";
         this.noiDung = "";
         this.ndA = "";
@@ -27,8 +27,8 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
         this.maGV = "";
     }
 
-    public CauHoi(String maCH, String maMonHoc, String noiDung, String ndA, String ndB, String ndC, String ndD, String maGV) {
-        if (!setMaCH(maCH)) this.maCH = "";
+    public CauHoi(String maCauHoi, String maMonHoc, String noiDung, String ndA, String ndB, String ndC, String ndD, String maGV) {
+        if (!setMaCauHoi(maCauHoi)) this.maCauHoi = "";
         if (!setMaMonHoc(maMonHoc)) this.maMonHoc = "";
         if (!setNoiDung(noiDung)) this.noiDung = "";
         if (!setNdA(ndA)) this.ndA = "";
@@ -39,7 +39,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
     }
 
     public CauHoi(CauHoi x) {
-        this.maCH = x.maCH;
+        this.maCauHoi = x.maCauHoi;
         this.maMonHoc = x.maMonHoc;
         this.noiDung = x.noiDung;
         this.ndA = x.ndA;
@@ -53,7 +53,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
 
     @Override
     public String[] xuat() {
-        return new String[]{maCH, maMonHoc, catChuoi(noiDung, 35), maGV};
+        return new String[]{maCauHoi, maMonHoc, catChuoi(noiDung, 60), maGV};
     }
 
     @Override
@@ -68,7 +68,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
     }
 
     public void xuatChiTiet() {
-        System.out.println("[" + maCH + "] (" + maMonHoc + ") " + noiDung);
+        System.out.println("[" + maCauHoi + "] (" + maMonHoc + ") " + noiDung);
         System.out.println("  A. " + ndA);
         System.out.println("  B. " + ndB);
         System.out.println("  C. " + ndC);
@@ -83,7 +83,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
 
     @Override
     public void ghiFile(DataOutputStream dos) throws IOException {
-        dos.writeUTF(maCH == null ? "" : maCH);
+        dos.writeUTF(maCauHoi == null ? "" : maCauHoi);
         dos.writeUTF(maMonHoc == null ? "" : maMonHoc);
         dos.writeUTF(noiDung == null ? "" : noiDung);
         dos.writeUTF(ndA == null ? "" : ndA);
@@ -95,7 +95,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
 
     @Override
     public void docFile(DataInputStream dis) throws IOException {
-        this.maCH = dis.readUTF();
+        this.maCauHoi = dis.readUTF();
         this.maMonHoc = dis.readUTF();
         this.noiDung = dis.readUTF();
         this.ndA = dis.readUTF();
@@ -105,7 +105,7 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
         this.maGV = dis.readUTF();
     }
 
-    public String getMaCH() { return maCH; }
+    public String getMaCauHoi() { return maCauHoi; }
     public String getMaMonHoc() { return maMonHoc; }
     public String getNoiDung() { return noiDung; }
     public String getNdA() { return ndA; }
@@ -114,9 +114,9 @@ public abstract class CauHoi implements ITruyXuatMoHinh {
     public String getNdD() { return ndD; }
     public String getMaGV() { return maGV; }
 
-    public boolean setMaCH(String maCH) {
-        if (maCH == null || maCH.trim().isEmpty()) return false;
-        this.maCH = maCH.trim();
+    public boolean setMaCauHoi(String maCauHoi) {
+        if (maCauHoi == null || maCauHoi.trim().isEmpty()) return false;
+        this.maCauHoi = maCauHoi.trim();
         return true;
     }
 
