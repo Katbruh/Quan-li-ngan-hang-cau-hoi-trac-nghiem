@@ -158,7 +158,7 @@ public class DanhSachDeThi implements IDanhSach {
         dsTam.xuatDanhSach();
     }
 
-    // them, sua, xoa
+    // them, sua, xoa tu ban phim
     @Override
     public void nhapThem() {
         XuLyThi.taoDeThi();

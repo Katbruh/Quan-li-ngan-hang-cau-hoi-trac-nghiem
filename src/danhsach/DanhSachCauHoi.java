@@ -155,7 +155,7 @@ public class DanhSachCauHoi implements IDanhSach {
         if (dsTam.getSoLuong() == 1) dsTam.docPhanTu(0).xuatChiTiet();
     }
 
-    // them, sua, xoa
+    // them, sua, xoa tu ban phim
     @Override
     public void nhapThem() {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai cau hoi (1: Mot DA, 2: Nhieu DA)", 1, 2);

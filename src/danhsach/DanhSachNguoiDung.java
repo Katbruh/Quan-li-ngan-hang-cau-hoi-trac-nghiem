@@ -160,7 +160,7 @@ public class DanhSachNguoiDung implements IDanhSach {
         dsTam.xuatDanhSach();
     }
 
-    // them, sua, xoa
+    // them, sua, xoa tu ban phim
     @Override
     public void nhapThem() {
         int loai = NhapChuan.docSoNguyenTrongKhoang("Loai nguoi dung (1: Sinh vien, 2: Giang vien)", 1, 2);
