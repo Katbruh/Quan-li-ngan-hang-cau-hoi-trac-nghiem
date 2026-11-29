@@ -187,6 +187,7 @@ public class DanhSachNguoiDung implements IDanhSach {
             if (vt == -1) { System.out.println("Khong tim thay nguoi dung!"); }
             else {
                 String ma = ds[vt].getMa();
+                // chan xoa neu GV hoac SV da co du lieu lien quan
                 if (ds[vt] instanceof GiangVien && (QuanLyDanhSach.DS_CAUHOI.kiemTraTonTaiGiangVien(ma)
                         || QuanLyDanhSach.DS_DETHI.kiemTraTonTaiGiangVien(ma))) {
                     System.out.println("Khong the xoa! Giang vien dang co cau hoi hoac de thi.");

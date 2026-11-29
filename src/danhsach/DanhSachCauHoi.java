@@ -143,6 +143,7 @@ public class DanhSachCauHoi implements IDanhSach {
         CauHoi ch = loai == 1 ? new CauHoiMotDapAn() : new CauHoiNhieuDapAn();
         ch.nhap(); //nhap maMH, nd cauhoi, lua chon 1, 2 ,3 ,4, dap an dung (1) hoac cac dap an dung (2)
         ch.setMaCH(taoMaMoi(loai)); //tu tao ma moi theo loai cauhoi, vd: M001 (mot dap an) hoac N001 (nhieu dapan)
+        // gan maGV va maMonHoc theo quyen dang nhap
         if (QuanLyDanhSach.nguoiDungHienTai instanceof GiangVien) {
             GiangVien gv = (GiangVien) QuanLyDanhSach.nguoiDungHienTai;
             ch.setMaGV(gv.getMa());

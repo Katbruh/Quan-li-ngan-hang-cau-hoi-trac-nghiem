@@ -156,6 +156,7 @@ public class DanhSachDeThi implements IDanhSach {
             } else if (QuanLyDanhSach.DS_KETQUA.kiemTraTonTaiDeThi(ds[vt].getMaDe())) {
                 System.out.println("Khong the sua! De thi da co sinh vien thi.");
             } else {
+                // giu nguyen mon va loai neu de da co cau hoi
                 String maMonCu = ds[vt].getMaMonHoc();
                 int loaiCu = ds[vt].getLoaiCauHoi();
                 boolean daCoCau = QuanLyDanhSach.DS_CHITIETDETHI.demTheoMa(ds[vt].getMaDe()) > 0;
@@ -183,6 +184,7 @@ public class DanhSachDeThi implements IDanhSach {
             } else if (QuanLyDanhSach.DS_KETQUA.kiemTraTonTaiDeThi(ds[vt].getMaDe())) {
                 System.out.println("Khong the xoa! De thi da co sinh vien thi.");
             } else {
+                // xoa de thi dong thoi xoa chi tiet de kem theo
                 String maDe = ds[vt].getMaDe();
                 xoa(vt);
                 QuanLyDanhSach.DS_CHITIETDETHI.xoaTheoMa(maDe);
