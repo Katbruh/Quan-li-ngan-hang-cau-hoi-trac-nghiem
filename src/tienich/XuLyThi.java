@@ -2,7 +2,6 @@ package tienich;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
-import java.util.Locale;
 import java.util.Random;
 import mohinh.*;
 
@@ -122,7 +121,7 @@ public final class XuLyThi {
         QuanLyDanhSach.DS_KETQUA.themVaoDanhSach(kq);
         QuanLyDanhSach.ghiDuLieuDanhSach();
         System.out.println("\n=== KET QUA BAI THI (" + maKQ + ") ===");
-        System.out.println("Dung: " + soCauDung + "/" + dsCT.length + " | Diem: " + String.format(Locale.US, "%.2f", tongDiem) + " | Thoi gian: " + thoiGianGiay + "s");
+        System.out.println("Dung: " + soCauDung + "/" + dsCT.length + " | Diem: " + String.format("%.2f", tongDiem) + " | Thoi gian: " + thoiGianGiay + "s");
     }
 
     public static void xemChiTietBaiLam(String maKQ) {
@@ -138,7 +137,7 @@ public final class XuLyThi {
     public static void xemKetQuaTheoBoLoc(String maGV, boolean laQTV) {
         int chon = NhapChuan.docSoNguyenTrongKhoang("Loc theo (1: Ma de, 2: MSSV, 3: Tat ca, 4: Diem)", 1, 4);
         String key = (chon == 1 || chon == 2) ? NhapChuan.docChuoiKhongRong("Nhap ma can loc") : "";
-        String diemStr = chon == 4 ? String.format(Locale.US, "%.2f", NhapChuan.docSoThucKhongAm("Nhap diem can tim")) : "";
+        String diemStr = chon == 4 ? String.format("%.2f", NhapChuan.docSoThucKhongAm("Nhap diem can tim")) : "";
         String[][] bang = new String[1][7];
         bang[0] = new String[]{"Ma KQ", "Ma SV", "Ma de", "Ngay thi", "Dung/Tong", "Diem", "Thoi gian"};
         for (int i = 0; i < QuanLyDanhSach.DS_KETQUA.getSoLuong(); i++) {
@@ -149,7 +148,7 @@ public final class XuLyThi {
             }
             boolean khop = (chon == 3) || (chon == 1 && kq.getMaDe().equalsIgnoreCase(key))
                     || (chon == 2 && kq.getMaSV().equalsIgnoreCase(key))
-                    || (chon == 4 && String.format(Locale.US, "%.2f", kq.getDiem()).equals(diemStr));
+                    || (chon == 4 && String.format("%.2f", kq.getDiem()).equals(diemStr));
             if (khop) {
                 bang = Arrays.copyOf(bang, bang.length + 1);
                 bang[bang.length - 1] = kq.xuat();

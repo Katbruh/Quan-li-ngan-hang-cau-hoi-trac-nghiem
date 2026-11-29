@@ -1,7 +1,5 @@
 package tienich;
 
-import java.util.Locale;
-
 public final class FormatBang {
     private FormatBang() {
     }
@@ -101,6 +99,6 @@ public final class FormatBang {
     // dinh dang so nguyen gon hoac 2 chu so thap phan theo chuan dau cham
     private static String dinhDangSo(double val) {
         if (Math.abs(val - Math.round(val)) < 1e-9) return String.valueOf(Math.round(val));
-        return String.format(Locale.US, "%.2f", val);
+        return String.format("%.2f", val);
     }
 }
