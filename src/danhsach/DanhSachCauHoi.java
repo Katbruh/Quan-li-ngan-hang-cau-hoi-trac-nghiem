@@ -133,8 +133,6 @@ public class DanhSachCauHoi implements IDanhSach {
     // them ban sao cua cau hoi ben ngoai vao danh sach
     public void themVaoDanhSach(CauHoi ch) { them(ch); }
 
-    public void nhap() { nhapThem(); }
-
     // ------------------------------------
     // cac phuong thuc giao dien
     @Override
